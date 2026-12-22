@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram · Godavari_ammai</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="main-container" id="appShell">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="#" class="logo-link" id="logoLink" aria-label="Instagram Home">
+            <i class="fa-brands fa-instagram logo-icon"></i>
+            <span class="logo-text">Instagram</span>
+        </a>
+
+        <nav>
+            <button type="button" class="nav-item active" id="homeLink">
+                <span class="nav-icon-wrap">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+                <span class="nav-label">Home</span>
+            </button>
+
+            <button type="button" class="nav-item" id="reelsLink">
+                <span class="nav-icon-wrap">
+                    <i class="fa-solid fa-clapperboard"></i>
+                </span>
+                <span class="nav-label">Reels</span>
+            </button>
+
+            <button type="button" class="nav-item" id="messagesLink">
+                <span class="nav-icon-wrap">
+                    <i class="fa-regular fa-paper-plane"></i>
+                    <span class="nav-badge">5</span>
+                </span>
+                <span class="nav-label">Messages</span>
+            </button>
+
+            <button type="button" class="nav-item" id="searchLink">
+                <span class="nav-icon-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <span class="nav-label">Search</span>
+            </button>
+
+            <button type="button" class="nav-item" id="notificationsLink">
+                <span class="nav-icon-wrap">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="nav-dot"></span>
+                </span>
+                <span class="nav-label">Notifications</span>
+            </button>
+
+            <button type="button" class="nav-item" id="createLink">
+                <span class="nav-icon-wrap">
+                    <i class="fa-regular fa-square-plus"></i>
+                </span>
+                <span class="nav-label">Create</span>
+            </button>
+
+            <button type="button" class="nav-item" id="profileLink">
+                <span class="nav-icon-wrap">
+                    <img src="images/sankranti-4.jpg" alt="Godavari_ammai avatar" class="nav-profile" id="navAvatar">
+                </span>
+                <span class="nav-label">Profile</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="more-menu hidden" id="moreMenu">
+                <button type="button" class="more-menu-item" id="menuProfileBtn">
+                    <i class="fa-regular fa-user"></i>
+                    <span>My profile</span>
+                </button>
+                <button type="button" class="more-menu-item" id="menuThemeBtn">
+                    <i class="fa-solid fa-sun"></i>
+                    <span id="menuThemeLabel">Switch to Light Mode</span>
+                </button>
+                <button type="button" class="more-menu-item" id="menuSwitchBtn">
+                    <i class="fa-solid fa-repeat"></i>
+                    <span>Switch account</span>
+                </button>
+                <div class="more-menu-divider"></div>
+                <button type="button" class="more-menu-item" id="resetDemoBtn">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Reset Sankranti Feed</span>
+                </button>
+                <div class="more-menu-divider"></div>
+                <button type="button" class="more-menu-item danger" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign out</span>
+                </button>
+            </div>
+
+            <button type="button" class="nav-item" id="moreLink">
+                <span class="nav-icon-wrap">
+                    <i class="fa-solid fa-bars"></i>
+                </span>
+                <span class="nav-label">More</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- SEARCH PANEL -->
+    <aside class="search-panel hidden" id="searchPanel">
+        <div class="search-panel-header">
+            <h3>Search</h3>
+            <button type="button" class="icon-close-btn" id="closeSearchBtn" aria-label="Close search">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search Godavari profiles...">
+        </div>
+        <div class="search-results" id="searchResults"></div>
+    </aside>
+
+    <!-- RIGHT-SIDE MAIN AREA (TOP BAR + CONTENT) -->
+    <div class="main-shell">
+
+        <!-- TOP BAR WITH LIGHT/DARK MODE SWITCH BUTTON -->
+        <header class="top-utility-bar">
+            <div class="top-bar-left">
+                <a href="#" class="logo-text top-mobile-logo" id="mobileLogo">Instagram</a>
+                <span class="festival-pill">
+                    <i class="fa-solid fa-sun"></i>
+                    Sankranti Special · Godavari
+                </span>
+            </div>
+
+            <div class="top-bar-actions">
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Light and Dark Mode">
+                    <i class="fa-solid fa-sun" id="themeToggleIcon"></i>
+                    <span id="themeToggleText">Light Mode</span>
+                </button>
+                <button type="button" class="top-switch-btn" id="topSwitchBtn">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span>Switch ID</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="content">
+
+            <!-- HOME FEED VIEW -->
+            <div class="feed-column" id="homeView">
+
+                <!-- STORIES -->
+                <section class="stories-wrapper">
+                    <div class="stories" id="storiesList"></div>
+                </section>
+
+                <!-- POSTS FEED -->
+                <section class="feed" id="feed"></section>
+
+            </div>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="right-sidebar" id="rightSidebar">
+
+                <div class="suggestion-user">
+                    <img src="images/sankranti-4.jpg" alt="Godavari_ammai" id="rightUserAvatar">
+                    <div class="suggestion-meta" style="cursor: pointer;" id="rightUserCard">
+                        <strong id="rightUsername">Godavari_ammai</strong>
+                        <small id="rightFullName">Godavari Ammai 🌾✨</small>
+                    </div>
+                    <button type="button" class="suggestion-action" id="rightSwitchBtn">Switch</button>
+                </div>
+
+                <div class="suggestion-heading">
+                    <strong>Godavari Profiles</strong>
+                    <span id="seeAllSuggestions">See all</span>
+                </div>
+
+                <div id="suggestionsList"></div>
+
+                <p class="footer-text">
+                    About · Help · Sankranti · Konaseema · Rajahmundry · Privacy · Terms · Locations · Telugu
+                </p>
+                <p class="footer-copy">© 2026 GODAVARI INSTAGRAM CLONE</p>
+
+            </aside>
+
+            <!-- PROFILE VIEW -->
+            <section class="profile-view hidden" id="profileView">
+
+                <div class="profile-header">
+                    <div class="profile-avatar-ring">
+                        <img src="images/sankranti-4.jpg" alt="Profile picture" id="profileAvatar">
+                    </div>
+
+                    <div class="profile-info">
+                        <div class="profile-top-row">
+                            <h2 class="profile-username" id="profileUsername">Godavari_ammai</h2>
+                            <i class="fa-solid fa-circle-check verified-badge" title="Verified"></i>
+                            <button type="button" class="btn-dark-secondary" id="editProfileBtn">Edit profile</button>
+                            <button type="button" class="btn-dark-secondary" id="profileSwitchBtn">Switch account</button>
+                            <button type="button" class="btn-dark-secondary btn-signout" id="profileSignOutBtn">
+                                <i class="fa-solid fa-right-from-bracket"></i> Sign out
+                            </button>
+                        </div>
+
+                        <div class="profile-stats">
+                            <button type="button" class="stat-item" id="statPostsBtn">
+                                <strong id="statPostsCount">3</strong> posts
+                            </button>
+                            <button type="button" class="stat-item" id="statFollowersBtn">
+                                <strong id="statFollowersCount">4,820</strong> followers
+                            </button>
+                            <button type="button" class="stat-item" id="statFollowingBtn">
+                                <strong id="statFollowingCount">318</strong> following
+                            </button>
+                        </div>
+
+                        <div class="profile-bio">
+                            <div class="bio-name" id="profileFullName">Godavari Ammai 🌾✨</div>
+                            <div id="profileBioText">Konaseema pilla 🌴 | Sankranti Muggulu, Bhogi Mantalu &amp; Godavari Ruchulu 📸✨ | Rajahmundry 🌊</div>
+                            <a href="#" class="bio-link" id="profileWebsite" onclick="return false;">instagram.com/Godavari_ammai</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HIGHLIGHTS -->
+                <div class="profile-highlights" id="profileHighlights">
+                    <div class="highlight-item" data-highlight="pongal">
+                        <div class="highlight-circle">
+                            <img src="images/sankranti-1.jpg" alt="Pongali">
+                        </div>
+                        <span>Pongali 🍚</span>
+                    </div>
+                    <div class="highlight-item" data-highlight="puja">
+                        <div class="highlight-circle">
+                            <img src="images/sankranti-2.jpg" alt="Sankranti Puja">
+                        </div>
+                        <span>Sankranti 🌸</span>
+                    </div>
+                    <div class="highlight-item" data-highlight="bhogi">
+                        <div class="highlight-circle">
+                            <img src="images/sankranti-3.jpg" alt="Bhogi Mantalu">
+                        </div>
+                        <span>Bhogi 🔥</span>
+                    </div>
+                    <div class="highlight-item" data-highlight="ghat">
+                        <div class="highlight-circle">
+                            <img src="images/sankranti-4.jpg" alt="Godavari Ghat">
+                        </div>
+                        <span>Godavari 🌊</span>
+                    </div>
+                    <div class="highlight-item" id="newHighlightBtn">
+                        <div class="highlight-circle">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <span>New</span>
+                    </div>
+                </div>
+
+                <!-- PROFILE TABS -->
+                <div class="profile-tabs">
+                    <button type="button" class="profile-tab active" data-tab="posts">
+                        <i class="fa-solid fa-table-cells"></i>
+                        <span>POSTS</span>
+                    </button>
+                    <button type="button" class="profile-tab" data-tab="saved">
+                        <i class="fa-regular fa-bookmark"></i>
+                        <span>SAVED</span>
+                    </button>
+                    <button type="button" class="profile-tab" data-tab="tagged">
+                        <i class="fa-solid fa-user-tag"></i>
+                        <span>TAGGED</span>
+                    </button>
+                </div>
+
+                <div class="profile-grid" id="profileGrid"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- POST DETAIL VIEWER MODAL -->
+<div class="ig-modal-backdrop hidden" id="postModal">
+    <div class="ig-modal modal-wide">
+        <div class="post-viewer">
+            <div class="post-viewer-media">
+                <img src="" alt="Selected post" id="viewerImage">
+            </div>
+            <div class="post-viewer-side">
+                <div class="post-viewer-header">
+                    <div class="user-info">
+                        <div class="user-info-ring">
+                            <img src="" alt="Author" id="viewerAvatar">
+                        </div>
+                        <div>
+                            <strong id="viewerUsername">username</strong>
+                            <small id="viewerLocation"></small>
+                        </div>
+                    </div>
+                    <button type="button" class="icon-close-btn" data-close="postModal" aria-label="Close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="post-viewer-comments" id="viewerComments"></div>
+
+                <div class="post-viewer-footer">
+                    <div class="post-actions" style="padding: 4px 0 6px;">
+                        <div class="post-actions-left">
+                            <button type="button" class="like-btn" id="viewerLikeBtn" aria-label="Like">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <button type="button" id="viewerCommentFocusBtn" aria-label="Comment">
+                                <i class="fa-regular fa-comment"></i>
+                            </button>
+                            <button type="button" id="viewerShareBtn" aria-label="Share">
+                                <i class="fa-regular fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <button type="button" class="save-btn" id="viewerSaveBtn" aria-label="Save">
+                            <i class="fa-regular fa-bookmark"></i>
+                        </button>
+                    </div>
+                    <p class="likes-count" id="viewerLikesCount">0 likes</p>
+                    <form class="comment-area" id="viewerCommentForm">
+                        <input type="text" id="viewerCommentInput" placeholder="Add a comment...">
+                        <button type="submit" class="post-comment">Post</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- STORY VIEWER MODAL -->
+<div class="ig-modal-backdrop hidden" id="storyModal">
+    <div class="ig-modal story-modal-card">
+        <div class="story-progress-track">
+            <div class="story-progress-fill"></div>
+        </div>
+        <div class="story-modal-header">
+            <div class="user-info">
+                <div class="user-info-ring">
+                    <img src="" alt="Story user" id="storyModalAvatar">
+                </div>
+                <div>
+                    <strong id="storyModalUsername">username</strong>
+                    <small id="storyModalMeta">Konaseema</small>
+                </div>
+            </div>
+            <button type="button" class="icon-close-btn" data-close="storyModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="story-modal-media">
+            <img src="" alt="Story preview" id="storyModalImage">
+            <div class="story-modal-caption" id="storyModalCaption"></div>
+        </div>
+    </div>
+</div>
+
+<!-- FOLLOWERS / FOLLOWING / PROFILES LIST MODAL -->
+<div class="ig-modal-backdrop hidden" id="listModal">
+    <div class="ig-modal">
+        <div class="ig-modal-header">
+            <h3 id="listModalTitle">Followers</h3>
+            <button type="button" class="icon-close-btn" data-close="listModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="ig-modal-body">
+            <div class="user-list" id="listModalContent"></div>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+<div class="ig-modal-backdrop hidden" id="editProfileModal">
+    <div class="ig-modal">
+        <div class="ig-modal-header">
+            <h3>Edit profile</h3>
+            <button type="button" class="icon-close-btn" data-close="editProfileModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="ig-modal-body">
+            <form id="editProfileForm">
+                <div class="dark-field">
+                    <label for="editFullName">Display name</label>
+                    <input type="text" id="editFullName" class="dark-input" required>
+                </div>
+                <div class="dark-field">
+                    <label for="editUsername">Username</label>
+                    <input type="text" id="editUsername" class="dark-input" required>
+                </div>
+                <div class="dark-field">
+                    <label for="editBio">Bio</label>
+                    <textarea id="editBio" class="dark-input"></textarea>
+                </div>
+                <div class="dark-field">
+                    <label for="editAvatar">Avatar URL</label>
+                    <input type="text" id="editAvatar" class="dark-input" placeholder="images/sankranti-4.jpg or https://...">
+                </div>
+                <button type="submit" class="btn-primary-ig w-full">Save changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- CREATE SANKRANTI POST MODAL -->
+<div class="ig-modal-backdrop hidden" id="createPostModal">
+    <div class="ig-modal">
+        <div class="ig-modal-header">
+            <h3>Create Sankranti Post</h3>
+            <button type="button" class="icon-close-btn" data-close="createPostModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="ig-modal-body">
+            <form id="createPostForm">
+                <div class="dark-field">
+                    <label for="newPostLocation">Location (Godavari / Konaseema)</label>
+                    <input type="text" id="newPostLocation" class="dark-input" value="Amalapuram, Konaseema" required>
+                </div>
+                <div class="dark-field">
+                    <label for="newPostImage">Image URL (or pick a Sankranti preset below)</label>
+                    <input type="text" id="newPostImage" class="dark-input" value="images/sankranti-1.jpg" required>
+                    <div class="preset-chips" id="presetChips">
+                        <button type="button" class="preset-chip" data-img="images/sankranti-1.jpg">🍚 Pongali</button>
+                        <button type="button" class="preset-chip" data-img="images/sankranti-2.jpg">🌸 Offerings</button>
+                        <button type="button" class="preset-chip" data-img="images/sankranti-3.jpg">🔥 Bhogi</button>
+                        <button type="button" class="preset-chip" data-img="images/sankranti-4.jpg">🌊 Ghat</button>
+                    </div>
+                </div>
+                <div class="dark-field">
+                    <label for="newPostCaption">Caption</label>
+                    <textarea id="newPostCaption" class="dark-input" placeholder="Happy Sankranti from Godavari! 🌾✨" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary-ig w-full">Share Post</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- SWITCH ACCOUNT / SIGN IN MODAL (USERNAME & PASSWORD) -->
+<div class="ig-modal-backdrop hidden" id="switchAccountModal">
+    <div class="ig-modal auth-modal-card">
+        <div class="ig-modal-header">
+            <h3 id="switchModalTitle">Switch account</h3>
+            <button type="button" class="icon-close-btn" data-close="switchAccountModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="ig-modal-body">
+            <div class="auth-alert" id="modalAuthAlert" role="alert"></div>
+
+            <!-- Sign In Form -->
+            <form class="auth-form" id="modalSigninForm" novalidate>
+                <div class="dark-field" style="margin-bottom: 0;">
+                    <label for="modalSigninUser">Username or email</label>
+                    <input type="text" id="modalSigninUser" class="dark-input" placeholder="Enter username or email" autocomplete="username" required>
+                </div>
+                <div class="dark-field" style="margin-bottom: 0;">
+                    <label for="modalSigninPass">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="modalSigninPass" class="dark-input" placeholder="Enter password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" data-toggle-pw="modalSigninPass">Show</button>
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit">Log in</button>
+            </form>
+
+            <!-- Sign Up Form (hidden by default) -->
+            <form class="auth-form hidden" id="modalSignupForm" novalidate>
+                <input type="text" id="modalSignupEmail" class="dark-input" placeholder="Mobile number or email" required>
+                <input type="text" id="modalSignupFullName" class="dark-input" placeholder="Full Name" required>
+                <input type="text" id="modalSignupUser" class="dark-input" placeholder="Username" required>
+                <div class="password-field">
+                    <input type="password" id="modalSignupPass" class="dark-input" placeholder="Password (min 6 chars)" required>
+                    <button type="button" class="toggle-password" data-toggle-pw="modalSignupPass">Show</button>
+                </div>
+                <button type="submit" class="auth-submit">Sign up &amp; Switch</button>
+            </form>
+
+            <div class="auth-divider">SAVED ACCOUNT</div>
+
+            <button type="button" class="demo-login-btn" id="modalSavedLoginBtn">
+                <img src="images/sankranti-4.jpg" alt="Godavari_ammai" class="saved-mini-avatar">
+                <span>Continue as <strong>Godavari_ammai</strong></span>
+            </button>
+
+            <p class="auth-hint">
+                Saved credentials: <code>Godavari_ammai</code> / <code>password123</code>
+            </p>
+
+            <div class="auth-modal-toggle">
+                <span id="modalAuthToggleText">Need a new account?</span>
+                <button type="button" class="link-btn" id="modalAuthToggleBtn">Sign up</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FULL-PAGE SIGN OUT / SIGN IN SCREEN -->
+<main class="auth-page hidden" id="authScreen">
+    <div class="auth-topbar">
+        <button type="button" class="theme-toggle-btn" id="authThemeToggleBtn" aria-label="Toggle Light and Dark Mode">
+            <i class="fa-solid fa-sun" id="authThemeIcon"></i>
+            <span id="authThemeText">Light Mode</span>
+        </button>
+    </div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <i class="fa-brands fa-instagram brand-icon"></i>
+                <h1>Instagram</h1>
+            </div>
+
+            <p class="auth-subtitle" id="authScreenSubtitle">Sign in to see Sankranti photos from Godavari.</p>
+
+            <div class="auth-alert" id="screenAuthAlert" role="alert"></div>
+
+            <!-- Sign In -->
+            <form class="auth-form" id="screenSigninForm" novalidate>
+                <input type="text" id="screenSigninUser" class="dark-input" placeholder="Username or email" autocomplete="username" required>
+                <div class="password-field">
+                    <input type="password" id="screenSigninPass" class="dark-input" placeholder="Password" autocomplete="current-password" required>
+                    <button type="button" class="toggle-password" data-toggle-pw="screenSigninPass">Show</button>
+                </div>
+                <button type="submit" class="auth-submit">Log in</button>
+            </form>
+
+            <!-- Sign Up -->
+            <form class="auth-form hidden" id="screenSignupForm" novalidate>
+                <input type="text" id="screenSignupEmail" class="dark-input" placeholder="Mobile number or email" required>
+                <input type="text" id="screenSignupFullName" class="dark-input" placeholder="Full Name" required>
+                <input type="text" id="screenSignupUser" class="dark-input" placeholder="Username" required>
+                <div class="password-field">
+                    <input type="password" id="screenSignupPass" class="dark-input" placeholder="Password (min 6 chars)" required>
+                    <button type="button" class="toggle-password" data-toggle-pw="screenSignupPass">Show</button>
+                </div>
+                <button type="submit" class="auth-submit">Sign up</button>
+            </form>
+
+            <div class="auth-divider">SAVED ACCOUNT</div>
+
+            <button type="button" class="demo-login-btn" id="screenSavedLoginBtn">
+                <img src="images/sankranti-4.jpg" alt="Godavari_ammai" class="saved-mini-avatar">
+                <span>Continue as <strong>Godavari_ammai</strong></span>
+            </button>
+
+            <p class="auth-hint">
+                Saved login: <code>Godavari_ammai</code> / <code>password123</code>
+            </p>
+        </div>
+
+        <div class="auth-switch-card">
+            <span id="screenAuthToggleText">Don't have an account?</span>
+            <button type="button" class="link-btn" id="screenAuthToggleBtn">Sign up</button>
+        </div>
+
+        <div class="auth-footer">
+            <span>© 2026 GODAVARI INSTAGRAM CLONE</span>
+        </div>
+    </div>
+</main>
+
+<!-- MESSAGES MODAL -->
+<div class="ig-modal-backdrop hidden" id="messagesModal">
+    <div class="ig-modal">
+        <div class="ig-modal-header">
+            <h3>Messages · Godavari Group</h3>
+            <button type="button" class="icon-close-btn" data-close="messagesModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="ig-modal-body">
+            <div class="user-list" id="messagesList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- NOTIFICATIONS MODAL -->
+<div class="ig-modal-backdrop hidden" id="notificationsModal">
+    <div class="ig-modal">
+        <div class="ig-modal-header">
+            <h3>Sankranti Notifications</h3>
+            <button type="button" class="icon-close-btn" data-close="notificationsModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="ig-modal-body">
+            <div class="user-list" id="notificationsList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- REELS MODAL -->
+<div class="ig-modal-backdrop hidden" id="reelsModal">
+    <div class="ig-modal">
+        <div class="ig-modal-header">
+            <h3>Sankranti Reels 🎥</h3>
+            <button type="button" class="icon-close-btn" data-close="reelsModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="ig-modal-body" id="reelsContent"></div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="ig-toast hidden" id="igToast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
