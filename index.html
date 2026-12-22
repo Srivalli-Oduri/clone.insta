@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Instagram · Godavari_ammai</title>
+    <title>Godavari Moments · Godavari_ammai</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,9 +18,9 @@
     <!-- LEFT SIDEBAR -->
     <aside class="sidebar">
 
-        <a href="#" class="logo-link" id="logoLink" aria-label="Instagram Home">
-            <i class="fa-brands fa-instagram logo-icon"></i>
-            <span class="logo-text">Instagram</span>
+        <a href="#" class="logo-link" id="logoLink" aria-label="Godavari Moments Home">
+            <i class="fa-solid fa-camera-retro logo-icon"></i>
+            <span class="logo-text">Godavari Moments</span>
         </a>
 
         <nav>
@@ -88,7 +88,7 @@
                 </button>
                 <button type="button" class="more-menu-item" id="menuSwitchBtn">
                     <i class="fa-solid fa-repeat"></i>
-                    <span>Switch account</span>
+                    <span>Demo profile</span>
                 </button>
                 <div class="more-menu-divider"></div>
                 <button type="button" class="more-menu-item" id="resetDemoBtn">
@@ -98,7 +98,7 @@
                 <div class="more-menu-divider"></div>
                 <button type="button" class="more-menu-item danger" id="logoutBtn">
                     <i class="fa-solid fa-right-from-bracket"></i>
-                    <span>Sign out</span>
+                    <span>Exit demo</span>
                 </button>
             </div>
 
@@ -133,14 +133,18 @@
         <!-- TOP BAR WITH LIGHT/DARK MODE SWITCH BUTTON -->
         <header class="top-utility-bar">
             <div class="top-bar-left">
-                <a href="#" class="logo-text top-mobile-logo" id="mobileLogo">Instagram</a>
+                <a href="#" class="logo-text top-mobile-logo" id="mobileLogo">Godavari Moments</a>
                 <span class="festival-pill">
                     <i class="fa-solid fa-sun"></i>
-                    Sankranti Special · Godavari
+                    Sankranti Special · Educational Demo
                 </span>
             </div>
 
             <div class="top-bar-actions">
+                <button type="button" class="top-icon-btn mobile-only-btn" id="mobileMessagesBtn" aria-label="Messages">
+                    <i class="fa-regular fa-paper-plane"></i>
+                    <span class="nav-badge">5</span>
+                </button>
                 <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Light and Dark Mode">
                     <i class="fa-solid fa-sun" id="themeToggleIcon"></i>
                     <span id="themeToggleText">Light Mode</span>
@@ -187,9 +191,9 @@
                 <div id="suggestionsList"></div>
 
                 <p class="footer-text">
-                    About · Help · Sankranti · Konaseema · Rajahmundry · Privacy · Terms · Locations · Telugu
+                    Independent educational frontend demo · Sankranti · Konaseema · Rajahmundry · Telugu
                 </p>
-                <p class="footer-copy">© 2026 INSTAGRAM CLONE</p>
+                <p class="footer-copy">© 2026 GODAVARI MOMENTS · FRONTEND DEMO</p>
 
             </aside>
 
@@ -206,9 +210,9 @@
                             <h2 class="profile-username" id="profileUsername">Godavari_ammai</h2>
                             <i class="fa-solid fa-circle-check verified-badge" title="Verified"></i>
                             <button type="button" class="btn-dark-secondary" id="editProfileBtn">Edit profile</button>
-                            <button type="button" class="btn-dark-secondary" id="profileSwitchBtn">Switch account</button>
+                            <button type="button" class="btn-dark-secondary" id="profileSwitchBtn">Switch demo ID</button>
                             <button type="button" class="btn-dark-secondary btn-signout" id="profileSignOutBtn">
-                                <i class="fa-solid fa-right-from-bracket"></i> Sign out
+                                <i class="fa-solid fa-right-from-bracket"></i> Exit demo
                             </button>
                         </div>
 
@@ -227,7 +231,7 @@
                         <div class="profile-bio">
                             <div class="bio-name" id="profileFullName">Godavari Ammai 🌾✨</div>
                             <div id="profileBioText">Konaseema pilla 🌴 | Sankranti Muggulu, Bhogi Mantalu &amp; Godavari Ruchulu 📸✨ | Rajahmundry 🌊</div>
-                            <a href="#" class="bio-link" id="profileWebsite" onclick="return false;">instagram.com/Godavari_ammai</a>
+                            <a href="#" class="bio-link" id="profileWebsite" onclick="return false;">godavarimoments.demo/Godavari_ammai</a>
                         </div>
                     </div>
                 </div>
@@ -291,6 +295,28 @@
     </div>
 
 </div>
+
+<!-- MOBILE BOTTOM NAVIGATION (VISIBLE BELOW 560px) -->
+<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-nav-btn active" id="mobileHomeBtn" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mobileSearchBtn" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mobileCreateBtn" aria-label="Create post">
+        <i class="fa-regular fa-square-plus"></i>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mobileNotificationsBtn" aria-label="Notifications">
+        <span class="nav-icon-wrap">
+            <i class="fa-regular fa-heart"></i>
+            <span class="nav-dot"></span>
+        </span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mobileProfileBtn" aria-label="Profile">
+        <img src="images/sankranti-4.jpg" alt="Godavari_ammai" class="nav-profile" id="mobileAvatar">
+    </button>
+</nav>
 
 <!-- POST DETAIL VIEWER MODAL -->
 <div class="ig-modal-backdrop hidden" id="postModal">
@@ -455,32 +481,25 @@
     </div>
 </div>
 
-<!-- SWITCH ACCOUNT / SIGN IN MODAL (USERNAME & PASSWORD) -->
+<!-- DEMO PROFILE SWITCHER MODAL (NO CREDENTIALS COLLECTED) -->
 <div class="ig-modal-backdrop hidden" id="switchAccountModal">
     <div class="ig-modal auth-modal-card">
         <div class="ig-modal-header">
-            <h3 id="switchModalTitle">Switch account</h3>
+            <h3 id="switchModalTitle">Switch Demo Profile</h3>
             <button type="button" class="icon-close-btn" data-close="switchAccountModal" aria-label="Close">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
         <div class="ig-modal-body">
+            <p class="demo-notice">Independent educational UI demo. No personal credentials are collected.</p>
             <div class="auth-alert" id="modalAuthAlert" role="alert"></div>
 
-            <!-- Sign In Form -->
-            <form class="auth-form" id="modalSigninForm" autocomplete="off" novalidate>
+            <form class="auth-form" id="modalDemoForm" autocomplete="off" novalidate>
                 <div class="dark-field" style="margin-bottom: 0;">
-                    <label for="modalSigninUser">Username</label>
-                    <input type="text" id="modalSigninUser" class="dark-input" placeholder="Username or email" autocomplete="off" required>
+                    <label for="modalDemoHandle">Enter any demo handle</label>
+                    <input type="text" id="modalDemoHandle" class="dark-input" placeholder="e.g. Godavari_ammai or ramani_oduri" maxlength="24" autocomplete="off" required>
                 </div>
-                <div class="dark-field" style="margin-bottom: 0;">
-                    <label for="modalSigninPass">Password</label>
-                    <div class="password-field">
-                        <input type="text" id="modalSigninPass" class="dark-input masked-passcode" placeholder="Password" autocomplete="off" required>
-                        <button type="button" class="toggle-password" data-toggle-pw="modalSigninPass">Show</button>
-                    </div>
-                </div>
-                <button type="submit" class="auth-submit">Log in</button>
+                <button type="submit" class="auth-submit">Preview Profile</button>
             </form>
 
             <div class="auth-divider">OR</div>
@@ -493,7 +512,7 @@
     </div>
 </div>
 
-<!-- FULL-PAGE SIGN OUT / SIGN IN SCREEN -->
+<!-- DEMO WELCOME SCREEN (NO CREDENTIALS COLLECTED) -->
 <main class="auth-page hidden" id="authScreen">
     <div class="auth-topbar">
         <button type="button" class="theme-toggle-btn" id="authThemeToggleBtn" aria-label="Toggle Light and Dark Mode">
@@ -505,22 +524,17 @@
     <div class="auth-wrapper">
         <div class="auth-card">
             <div class="auth-brand">
-                <i class="fa-brands fa-instagram brand-icon"></i>
-                <h1>Instagram</h1>
+                <i class="fa-solid fa-camera-retro brand-icon"></i>
+                <h1>Godavari Moments</h1>
             </div>
 
-            <p class="auth-subtitle" id="authScreenSubtitle">Sign in to see Sankranti photos from Godavari.</p>
+            <p class="auth-subtitle" id="authScreenSubtitle">Independent educational frontend demo showcasing Sankranti &amp; Godavari culture.</p>
 
             <div class="auth-alert" id="screenAuthAlert" role="alert"></div>
 
-            <!-- Sign In -->
-            <form class="auth-form" id="screenSigninForm" autocomplete="off" novalidate>
-                <input type="text" id="screenSigninUser" class="dark-input" placeholder="Username or email" autocomplete="off" required>
-                <div class="password-field">
-                    <input type="text" id="screenSigninPass" class="dark-input masked-passcode" placeholder="Password" autocomplete="off" required>
-                    <button type="button" class="toggle-password" data-toggle-pw="screenSigninPass">Show</button>
-                </div>
-                <button type="submit" class="auth-submit">Log in</button>
+            <form class="auth-form" id="screenDemoForm" autocomplete="off" novalidate>
+                <input type="text" id="screenDemoHandle" class="dark-input" placeholder="Enter demo handle (e.g. Godavari_ammai)" maxlength="24" autocomplete="off" required>
+                <button type="submit" class="auth-submit">Enter Demo</button>
             </form>
 
             <div class="auth-divider">OR</div>
@@ -529,10 +543,14 @@
                 <img src="images/sankranti-4.jpg" alt="Godavari_ammai" class="saved-mini-avatar">
                 <span>Continue as <strong>Godavari_ammai</strong></span>
             </button>
+
+            <p class="auth-hint">
+                Educational UI demonstration only — no accounts, servers, or credentials are used.
+            </p>
         </div>
 
         <div class="auth-footer">
-            <span>© 2026 INSTAGRAM CLONE</span>
+            <span>© 2026 GODAVARI MOMENTS · EDUCATIONAL FRONTEND DEMO</span>
         </div>
     </div>
 </main>

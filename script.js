@@ -5,12 +5,11 @@
    ============================================ */
 
 const STORAGE = {
-    THEME: "ig_godavari_theme_v1",
-    CURRENT_USER: "ig_godavari_current_user_v3",
-    USERS: "ig_godavari_users_v3",
-    LOGGED_OUT: "ig_godavari_logged_out_v3",
-    POSTS: "ig_godavari_posts_v6",
-    SUGGESTIONS: "ig_godavari_suggestions_v3"
+    THEME: "ig_gm_theme_v1",
+    CURRENT_USER: "ig_gm_user_v7",
+    DEMO_EXIT: "ig_gm_demo_exit_v7",
+    POSTS: "ig_gm_posts_v7",
+    SUGGESTIONS: "ig_gm_suggestions_v7"
 };
 
 const FALLBACK_IMG =
@@ -40,26 +39,18 @@ const FALLBACK_AVATAR =
     );
 
 /* ============================================
-   SAVED ACCOUNT (ONLY Godavari_ammai SAVED)
+   DEFAULT DEMO PROFILE (NO SENSITIVE DATA)
    ============================================ */
 
 const DEFAULT_USER = {
     username: "Godavari_ammai",
     fullName: "Godavari Ammai 🌾✨",
-    email: "godavari.ammai@example.com",
     avatar: "images/sankranti-4.jpg",
     bio: "Konaseema pilla 🌴 | Sankranti Muggulu, Bhogi Mantalu & Godavari Ruchulu 📸✨ | Rajahmundry 🌊",
-    website: "instagram.com/Godavari_ammai",
+    website: "godavarimoments.demo/Godavari_ammai",
     followers: 4820,
     following: 318
 };
-
-const DEFAULT_SAVED_USERS = [
-    {
-        ...DEFAULT_USER,
-        password: "password123"
-    }
-];
 
 /* ============================================
    OTHER PROFILES (GIRLS ONLY)
@@ -417,11 +408,6 @@ function saveJson(key, value) {
 }
 
 let currentTheme = localStorage.getItem(STORAGE.THEME) || "dark";
-let savedUsers = loadJson(STORAGE.USERS, DEFAULT_SAVED_USERS);
-if (!Array.isArray(savedUsers) || savedUsers.length === 0) {
-    savedUsers = [...DEFAULT_SAVED_USERS];
-    saveJson(STORAGE.USERS, savedUsers);
-}
 let currentUser = loadJson(STORAGE.CURRENT_USER, DEFAULT_USER);
 let posts = loadJson(STORAGE.POSTS, DEFAULT_POSTS);
 let suggestions = loadJson(STORAGE.SUGGESTIONS, DEFAULT_SUGGESTIONS);
@@ -480,18 +466,31 @@ function escapeHtml(text) {
     });
 }
 
+function isAllowedImageUrl(url) {
+    const trimmed = String(url || "").trim();
+    if (!trimmed) return false;
+    if (/^images\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp|gif)$/i.test(trimmed)) {
+        return true;
+    }
+    if (/^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);/i.test(trimmed)) {
+        return true;
+    }
+    try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch (_) {
+        return false;
+    }
+}
+
 function sanitizeUrl(url, fallback) {
     const trimmed = String(url || "").trim();
-    if (!trimmed) return fallback;
-    if (
-        trimmed.startsWith("https://") ||
-        trimmed.startsWith("http://") ||
-        trimmed.startsWith("data:image/") ||
-        trimmed.startsWith("images/")
-    ) {
-        return trimmed.replace(/"/g, "%22");
-    }
-    return fallback;
+    if (!isAllowedImageUrl(trimmed)) return fallback;
+    return trimmed.replace(/"/g, "%22");
+}
+
+function sanitizeTextInput(text, maxLength) {
+    return String(text ?? "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, maxLength);
 }
 
 function openModal(id) {
@@ -523,7 +522,7 @@ function getUserPosts() {
 }
 
 /* ============================================
-   AUTH: LOGIN / SIGNUP / SWITCH / SIGNOUT
+   DEMO PROFILE SWITCHING (NO CREDENTIALS)
    ============================================ */
 
 function showAuthAlert(elId, message, type) {
@@ -544,16 +543,15 @@ function setLoggedInUser(userObj) {
     currentUser = {
         username: userObj.username,
         fullName: userObj.fullName,
-        email: userObj.email || "",
-        avatar: userObj.avatar || "images/sankranti-4.jpg",
+        avatar: sanitizeUrl(userObj.avatar, "images/sankranti-4.jpg"),
         bio: userObj.bio || `Hey there! I'm ${userObj.fullName} ✨`,
-        website: userObj.website || `instagram.com/${userObj.username}`,
+        website: userObj.website || `godavarimoments.demo/${userObj.username}`,
         followers: typeof userObj.followers === "number" ? userObj.followers : 240,
         following: typeof userObj.following === "number" ? userObj.following : 120
     };
     saveJson(STORAGE.CURRENT_USER, currentUser);
     try {
-        localStorage.removeItem(STORAGE.LOGGED_OUT);
+        localStorage.removeItem(STORAGE.DEMO_EXIT);
     } catch (_) {}
 
     document.getElementById("authScreen").classList.add("hidden");
@@ -570,7 +568,7 @@ function setLoggedInUser(userObj) {
 
 function signOutUser() {
     try {
-        localStorage.setItem(STORAGE.LOGGED_OUT, "true");
+        localStorage.setItem(STORAGE.DEMO_EXIT, "true");
     } catch (_) {}
     document.getElementById("moreMenu").classList.add("hidden");
     document.getElementById("searchPanel").classList.add("hidden");
@@ -578,53 +576,55 @@ function signOutUser() {
     document.getElementById("appShell").classList.add("hidden");
     document.getElementById("authScreen").classList.remove("hidden");
     clearAuthAlert("screenAuthAlert");
-    document.getElementById("screenSigninUser").value = "";
-    document.getElementById("screenSigninPass").value = "";
+    document.getElementById("screenDemoHandle").value = "";
 }
 
 function resolveDemoUser(identifier) {
-    const raw = identifier.trim().replace(/^@/, "");
+    const raw = sanitizeTextInput(identifier, 24).replace(/^@/, "");
+    if (!/^[a-zA-Z0-9._]{2,24}$/.test(raw)) {
+        return { error: "Use 2-24 letters, numbers, dots, or underscores." };
+    }
     const idLower = raw.toLowerCase();
 
-    const savedMatch = savedUsers.find(
-        (u) =>
-            u.username.toLowerCase() === idLower ||
-            (u.email && u.email.toLowerCase() === idLower)
-    );
-    if (savedMatch) return savedMatch;
+    if (idLower === DEFAULT_USER.username.toLowerCase()) {
+        return { user: { ...DEFAULT_USER } };
+    }
 
     const girlMatch = GIRL_PROFILES.find(
         (g) => g.username.toLowerCase() === idLower || g.fullName.toLowerCase() === idLower
     );
     if (girlMatch) {
         return {
-            username: girlMatch.username,
-            fullName: girlMatch.fullName,
-            avatar: girlMatch.avatar,
-            bio: `${girlMatch.location} 🌴 | Sankranti Vibes ✨`,
-            website: `instagram.com/${girlMatch.username}`,
-            followers: 1240,
-            following: 210
+            user: {
+                username: girlMatch.username,
+                fullName: girlMatch.fullName,
+                avatar: girlMatch.avatar,
+                bio: `${girlMatch.location} 🌴 | Sankranti Vibes ✨`,
+                website: `godavarimoments.demo/${girlMatch.username}`,
+                followers: 1240,
+                following: 210
+            }
         };
     }
 
     const randomGirl = GIRL_PROFILES[Math.floor(Math.random() * GIRL_PROFILES.length)];
     return {
-        username: raw,
-        fullName: raw,
-        avatar: randomGirl.avatar,
-        bio: `Godavari Sankranti Vibes 🌾✨`,
-        website: `instagram.com/${raw}`,
-        followers: 320,
-        following: 145
+        user: {
+            username: raw,
+            fullName: raw,
+            avatar: randomGirl.avatar,
+            bio: "Godavari Sankranti Vibes 🌾✨",
+            website: `godavarimoments.demo/${raw}`,
+            followers: 320,
+            following: 145
+        }
     };
 }
 
 function openSwitchAccountModal() {
     clearAuthAlert("modalAuthAlert");
-    document.getElementById("modalSigninUser").value = "";
-    document.getElementById("modalSigninPass").value = "";
-    document.getElementById("switchModalTitle").textContent = "Switch account";
+    document.getElementById("modalDemoHandle").value = "";
+    document.getElementById("switchModalTitle").textContent = "Switch Demo Profile";
     openModal("switchAccountModal");
 }
 
@@ -635,11 +635,11 @@ function openSwitchAccountModal() {
 function syncUserUI() {
     const avatarUrl = sanitizeUrl(currentUser.avatar, FALLBACK_AVATAR);
 
-    ["navAvatar", "rightUserAvatar", "profileAvatar"].forEach((id) => {
+    ["navAvatar", "rightUserAvatar", "profileAvatar", "mobileAvatar"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
             el.src = avatarUrl;
-            el.onerror = () => { el.src = FALLBACK_AVATAR; };
+            el.dataset.fallback = "avatar";
         }
     });
 
@@ -649,7 +649,7 @@ function syncUserUI() {
     document.getElementById("profileUsername").textContent = currentUser.username;
     document.getElementById("profileFullName").textContent = currentUser.fullName;
     document.getElementById("profileBioText").textContent = currentUser.bio || "";
-    document.getElementById("profileWebsite").textContent = currentUser.website || `instagram.com/${currentUser.username}`;
+    document.getElementById("profileWebsite").textContent = currentUser.website || `godavarimoments.demo/${currentUser.username}`;
 
     document.getElementById("statPostsCount").textContent = getUserPosts().length.toLocaleString();
     document.getElementById("statFollowersCount").textContent = Number(currentUser.followers || 0).toLocaleString();
@@ -668,7 +668,7 @@ function renderStories() {
         return `
             <div class="story" data-story-index="${idx}">
                 <div class="story-ring ${story.isOwn ? "own-story" : ""}">
-                    <img src="${avatar}" alt="${escapeHtml(label)}" onerror="this.src='${FALLBACK_AVATAR}'">
+                    <img src="${avatar}" alt="${escapeHtml(label)}" data-fallback="avatar">
                 </div>
                 <p>${escapeHtml(label)}</p>
             </div>
@@ -679,29 +679,15 @@ function renderStories() {
 function openHighlightViewer(highlightKey) {
     const hl = HIGHLIGHTS_DATA[highlightKey];
     if (!hl) return;
-    document.getElementById("storyModalAvatar").src = sanitizeUrl(currentUser.avatar, FALLBACK_AVATAR);
+    const modalAvatar = document.getElementById("storyModalAvatar");
+    modalAvatar.src = sanitizeUrl(currentUser.avatar, FALLBACK_AVATAR);
+    modalAvatar.dataset.fallback = "avatar";
     document.getElementById("storyModalUsername").textContent = currentUser.username;
     document.getElementById("storyModalMeta").textContent = `${hl.title} · ${hl.location}`;
     const storyImg = document.getElementById("storyModalImage");
     storyImg.src = sanitizeUrl(hl.image, FALLBACK_IMG);
-    storyImg.onerror = () => { storyImg.src = FALLBACK_IMG; };
+    storyImg.dataset.fallback = "post";
     document.getElementById("storyModalCaption").textContent = hl.caption;
-    openModal("storyModal");
-}
-
-function openStoryViewer(idx) {
-    const story = STORIES_DATA[idx];
-    if (!story) return;
-    const isCurrent = story.isOwn;
-    document.getElementById("storyModalAvatar").src = isCurrent
-        ? sanitizeUrl(currentUser.avatar, FALLBACK_AVATAR)
-        : sanitizeUrl(story.avatar, FALLBACK_AVATAR);
-    document.getElementById("storyModalUsername").textContent = isCurrent ? currentUser.username : story.username;
-    document.getElementById("storyModalMeta").textContent = `${story.location} · ${story.time}`;
-    const storyImg = document.getElementById("storyModalImage");
-    storyImg.src = sanitizeUrl(story.image, FALLBACK_IMG);
-    storyImg.onerror = () => { storyImg.src = FALLBACK_IMG; };
-    document.getElementById("storyModalCaption").textContent = story.caption;
     openModal("storyModal");
 }
 
@@ -734,7 +720,7 @@ function renderFeed() {
                 <div class="post-header">
                     <div class="user-info">
                         <div class="user-info-ring">
-                            <img src="${safeAvatar}" alt="${escapeHtml(post.username)}" onerror="this.src='${FALLBACK_AVATAR}'">
+                            <img src="${safeAvatar}" alt="${escapeHtml(post.username)}" data-fallback="avatar">
                         </div>
                         <div>
                             <strong>${escapeHtml(post.username)} <span class="post-time">• ${escapeHtml(post.time || "now")}</span></strong>
@@ -747,7 +733,7 @@ function renderFeed() {
                 </div>
 
                 <div class="post-media">
-                    <img class="post-image" data-action="view" src="${safeImg}" alt="${escapeHtml(post.caption)}" onerror="this.src='${FALLBACK_IMG}'">
+                    <img class="post-image" data-action="view" src="${safeImg}" alt="${escapeHtml(post.caption)}" data-fallback="post">
                 </div>
 
                 <div class="post-actions">
@@ -797,7 +783,7 @@ function renderSuggestions() {
     const container = document.getElementById("suggestionsList");
     container.innerHTML = suggestions.map((user, idx) => `
         <div class="suggestion-user">
-            <img src="${sanitizeUrl(user.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(user.username)}" onerror="this.src='${FALLBACK_AVATAR}'">
+            <img src="${sanitizeUrl(user.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(user.username)}" data-fallback="avatar">
             <div class="suggestion-meta">
                 <strong>${escapeHtml(user.username)}</strong>
                 <small>${escapeHtml(user.fullName)}</small>
@@ -848,7 +834,7 @@ function renderProfileGrid() {
 
     grid.innerHTML = items.map((post) => `
         <div class="profile-grid-item" data-post-id="${escapeHtml(post.id)}">
-            <img src="${sanitizeUrl(post.image, FALLBACK_IMG)}" alt="${escapeHtml(post.caption)}" onerror="this.src='${FALLBACK_IMG}'">
+            <img src="${sanitizeUrl(post.image, FALLBACK_IMG)}" alt="${escapeHtml(post.caption)}" data-fallback="post">
             <div class="grid-overlay">
                 <span><i class="fa-solid fa-heart"></i> ${post.likes.toLocaleString()}</span>
                 <span><i class="fa-solid fa-comment"></i> ${(post.comments || []).length}</span>
@@ -885,14 +871,17 @@ function toggleSave(postId) {
 }
 
 function addComment(postId, text) {
-    const trimmed = text.trim();
-    if (!trimmed) return;
+    const trimmed = sanitizeTextInput(text, 300);
+    if (!trimmed) {
+        showToast("Please enter a valid comment.");
+        return;
+    }
     const post = posts.find((p) => p.id === postId);
     if (!post) return;
     if (!Array.isArray(post.comments)) post.comments = [];
     post.comments.push({
         username: currentUser.username,
-        avatar: currentUser.avatar || FALLBACK_AVATAR,
+        avatar: sanitizeUrl(currentUser.avatar, FALLBACK_AVATAR),
         text: trimmed
     });
     saveJson(STORAGE.POSTS, posts);
@@ -916,11 +905,11 @@ function openPostViewer(postId) {
 function updateViewerModal(post) {
     const viewerImg = document.getElementById("viewerImage");
     viewerImg.src = sanitizeUrl(post.image, FALLBACK_IMG);
-    viewerImg.onerror = () => { viewerImg.src = FALLBACK_IMG; };
+    viewerImg.dataset.fallback = "post";
 
     const viewerAvatar = document.getElementById("viewerAvatar");
     viewerAvatar.src = sanitizeUrl(post.avatar, FALLBACK_AVATAR);
-    viewerAvatar.onerror = () => { viewerAvatar.src = FALLBACK_AVATAR; };
+    viewerAvatar.dataset.fallback = "avatar";
 
     document.getElementById("viewerUsername").textContent = post.username;
     document.getElementById("viewerLocation").textContent = post.location || post.time || "";
@@ -937,7 +926,7 @@ function updateViewerModal(post) {
     const commentsContainer = document.getElementById("viewerComments");
     const captionHtml = `
         <div class="viewer-comment">
-            <img src="${sanitizeUrl(post.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(post.username)}" onerror="this.src='${FALLBACK_AVATAR}'">
+            <img src="${sanitizeUrl(post.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(post.username)}" data-fallback="avatar">
             <div>
                 <strong>${escapeHtml(post.username)}</strong>${escapeHtml(post.caption)}
                 <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">${escapeHtml(post.time || "Just now")}</div>
@@ -946,7 +935,7 @@ function updateViewerModal(post) {
     `;
     const listHtml = (post.comments || []).map((c) => `
         <div class="viewer-comment">
-            <img src="${sanitizeUrl(c.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(c.username)}" onerror="this.src='${FALLBACK_AVATAR}'">
+            <img src="${sanitizeUrl(c.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(c.username)}" data-fallback="avatar">
             <div>
                 <strong>${escapeHtml(c.username)}</strong>${escapeHtml(c.text)}
             </div>
@@ -968,7 +957,7 @@ function openUserListModal(type) {
 
     content.innerHTML = list.map((person, index) => `
         <div class="user-list-row">
-            <img src="${sanitizeUrl(person.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(person.username)}" onerror="this.src='${FALLBACK_AVATAR}'">
+            <img src="${sanitizeUrl(person.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(person.username)}" data-fallback="avatar">
             <div class="user-list-meta">
                 <strong>${escapeHtml(person.username)}</strong>
                 <small>${escapeHtml(person.fullName)}</small>
@@ -988,7 +977,7 @@ function openUserListModal(type) {
 function renderStaticModals() {
     document.getElementById("messagesList").innerHTML = MESSAGES_DATA.map((m) => `
         <div class="user-list-row">
-            <img src="${sanitizeUrl(m.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(m.username)}" onerror="this.src='${FALLBACK_AVATAR}'">
+            <img src="${sanitizeUrl(m.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(m.username)}" data-fallback="avatar">
             <div class="user-list-meta">
                 <strong>${escapeHtml(m.username)}</strong>
                 <small>${escapeHtml(m.text)}</small>
@@ -999,7 +988,7 @@ function renderStaticModals() {
 
     document.getElementById("notificationsList").innerHTML = NOTIFICATIONS_DATA.map((n) => `
         <div class="user-list-row">
-            <img src="${sanitizeUrl(n.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(n.username)}" onerror="this.src='${FALLBACK_AVATAR}'">
+            <img src="${sanitizeUrl(n.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(n.username)}" data-fallback="avatar">
             <div class="user-list-meta">
                 <strong>${escapeHtml(n.username)}</strong>
                 <small>${escapeHtml(n.text)}</small>
@@ -1009,7 +998,7 @@ function renderStaticModals() {
 
     document.getElementById("reelsContent").innerHTML = REELS_DATA.map((r) => `
         <div class="reel-card">
-            <img src="${sanitizeUrl(r.image, FALLBACK_IMG)}" alt="${escapeHtml(r.title)}" onerror="this.src='${FALLBACK_IMG}'">
+            <img src="${sanitizeUrl(r.image, FALLBACK_IMG)}" alt="${escapeHtml(r.title)}" data-fallback="post">
             <div class="reel-card-body">
                 <strong>${escapeHtml(r.title)}</strong>
                 <small>@${escapeHtml(r.username)} · ${escapeHtml(r.views)}</small>
@@ -1022,10 +1011,15 @@ function renderStaticModals() {
    VIEW SWITCHING (HOME vs PROFILE)
    ============================================ */
 
-function setActiveNav(id) {
+function setActiveNav(id, mobileId) {
     document.querySelectorAll(".sidebar .nav-item").forEach((btn) => btn.classList.remove("active"));
+    document.querySelectorAll(".mobile-bottom-nav .mobile-nav-btn").forEach((btn) => btn.classList.remove("active"));
     const target = document.getElementById(id);
     if (target) target.classList.add("active");
+    if (mobileId) {
+        const mTarget = document.getElementById(mobileId);
+        if (mTarget) mTarget.classList.add("active");
+    }
 }
 
 function showHomeView() {
@@ -1034,7 +1028,7 @@ function showHomeView() {
     document.getElementById("profileView").classList.add("hidden");
     document.getElementById("searchPanel").classList.add("hidden");
     document.getElementById("moreMenu").classList.add("hidden");
-    setActiveNav("homeLink");
+    setActiveNav("homeLink", "mobileHomeBtn");
     if (window.location.hash === "#profile") {
         history.replaceState(null, "", window.location.pathname);
     }
@@ -1047,7 +1041,7 @@ function showProfileView() {
     document.getElementById("profileView").classList.remove("hidden");
     document.getElementById("searchPanel").classList.add("hidden");
     document.getElementById("moreMenu").classList.add("hidden");
-    setActiveNav("profileLink");
+    setActiveNav("profileLink", "mobileProfileBtn");
     syncUserUI();
     renderProfileGrid();
     window.location.hash = "profile";
@@ -1089,7 +1083,7 @@ function renderSearchResults(query) {
 
     container.innerHTML = filtered.map((u) => `
         <div class="search-result-item" data-search-user="${escapeHtml(u.username)}">
-            <img src="${sanitizeUrl(u.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(u.username)}" onerror="this.src='${FALLBACK_AVATAR}'">
+            <img src="${sanitizeUrl(u.avatar, FALLBACK_AVATAR)}" alt="${escapeHtml(u.username)}" data-fallback="avatar">
             <div>
                 <strong>${escapeHtml(u.username)}</strong>
                 <small>${escapeHtml(u.fullName)}</small>
@@ -1102,6 +1096,14 @@ function renderSearchResults(query) {
    EVENT LISTENERS
    ============================================ */
 
+// Global image fallback handler (replaces inline onerror attributes)
+document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!img || img.tagName !== "IMG" || img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = "true";
+    img.src = img.dataset.fallback === "avatar" ? FALLBACK_AVATAR : FALLBACK_IMG;
+}, true);
+
 // Theme Toggle
 document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
 document.getElementById("authThemeToggleBtn").addEventListener("click", toggleTheme);
@@ -1110,36 +1112,29 @@ document.getElementById("menuThemeBtn").addEventListener("click", () => {
     document.getElementById("moreMenu").classList.add("hidden");
 });
 
-// Passcode visibility toggles
-document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        const input = document.getElementById(btn.dataset.togglePw);
-        if (!input) return;
-        const isMasked = input.classList.contains("masked-passcode");
-        input.classList.toggle("masked-passcode", !isMasked);
-        btn.textContent = isMasked ? "Hide" : "Show";
-    });
-});
-
-// Navigation
+// Navigation (Desktop & Mobile)
 document.getElementById("homeLink").addEventListener("click", showHomeView);
+document.getElementById("mobileHomeBtn").addEventListener("click", showHomeView);
 document.getElementById("logoLink").addEventListener("click", (e) => { e.preventDefault(); showHomeView(); });
 document.getElementById("mobileLogo").addEventListener("click", (e) => { e.preventDefault(); showHomeView(); });
 
 document.getElementById("profileLink").addEventListener("click", showProfileView);
+document.getElementById("mobileProfileBtn").addEventListener("click", showProfileView);
 document.getElementById("rightUserCard").addEventListener("click", showProfileView);
 document.getElementById("rightUserAvatar").addEventListener("click", showProfileView);
 document.getElementById("menuProfileBtn").addEventListener("click", showProfileView);
 
-// Search panel
-document.getElementById("searchLink").addEventListener("click", () => {
+// Search panel (Desktop & Mobile)
+function toggleSearchPanel() {
     const panel = document.getElementById("searchPanel");
     const isHidden = panel.classList.toggle("hidden");
     if (!isHidden) {
         renderSearchResults("");
         document.getElementById("searchInput").focus();
     }
-});
+}
+document.getElementById("searchLink").addEventListener("click", toggleSearchPanel);
+document.getElementById("mobileSearchBtn").addEventListener("click", toggleSearchPanel);
 document.getElementById("closeSearchBtn").addEventListener("click", () => {
     document.getElementById("searchPanel").classList.add("hidden");
 });
@@ -1158,13 +1153,16 @@ document.getElementById("searchResults").addEventListener("click", (e) => {
     }
 });
 
-// Sidebar modals
+// Sidebar & Mobile action modals
 document.getElementById("messagesLink").addEventListener("click", () => openModal("messagesModal"));
+document.getElementById("mobileMessagesBtn").addEventListener("click", () => openModal("messagesModal"));
 document.getElementById("notificationsLink").addEventListener("click", () => openModal("notificationsModal"));
+document.getElementById("mobileNotificationsBtn").addEventListener("click", () => openModal("notificationsModal"));
 document.getElementById("reelsLink").addEventListener("click", () => openModal("reelsModal"));
 document.getElementById("createLink").addEventListener("click", () => openModal("createPostModal"));
+document.getElementById("mobileCreateBtn").addEventListener("click", () => openModal("createPostModal"));
 
-// Switch account buttons -> always prompt username & password
+// Demo profile switcher buttons
 document.getElementById("topSwitchBtn").addEventListener("click", openSwitchAccountModal);
 document.getElementById("rightSwitchBtn").addEventListener("click", openSwitchAccountModal);
 document.getElementById("profileSwitchBtn").addEventListener("click", openSwitchAccountModal);
@@ -1173,48 +1171,42 @@ document.getElementById("menuSwitchBtn").addEventListener("click", () => {
     openSwitchAccountModal();
 });
 
-// Sign out buttons (Profile header + More menu)
+// Exit demo buttons (Profile header + More menu)
 document.getElementById("profileSignOutBtn").addEventListener("click", signOutUser);
 document.getElementById("logoutBtn").addEventListener("click", signOutUser);
 
-// Switch Account Modal: Login & Continue as Godavari_ammai
-document.getElementById("modalSigninForm").addEventListener("submit", (e) => {
+// Demo Profile Switcher Modal (no credentials)
+document.getElementById("modalDemoForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const id = document.getElementById("modalSigninUser").value;
-    const pw = document.getElementById("modalSigninPass").value;
-    if (!id.trim() || !pw) {
-        showAuthAlert("modalAuthAlert", "Please enter your username and password.", "error");
+    const res = resolveDemoUser(document.getElementById("modalDemoHandle").value);
+    if (res.error) {
+        showAuthAlert("modalAuthAlert", res.error, "error");
         return;
     }
-    const match = resolveDemoUser(id);
-    setLoggedInUser(match);
-    showToast(`Signed in as @${match.username}`);
+    setLoggedInUser(res.user);
+    showToast(`Previewing @${res.user.username}`);
 });
 
 document.getElementById("modalSavedLoginBtn").addEventListener("click", () => {
-    const saved = savedUsers.find((u) => u.username === "Godavari_ammai") || DEFAULT_SAVED_USERS[0];
-    setLoggedInUser(saved);
-    showToast("Signed in as @Godavari_ammai");
+    setLoggedInUser({ ...DEFAULT_USER });
+    showToast("Viewing @Godavari_ammai");
 });
 
-// Full-page Auth Screen: Login & Continue as Godavari_ammai
-document.getElementById("screenSigninForm").addEventListener("submit", (e) => {
+// Full-page Demo Welcome Screen (no credentials)
+document.getElementById("screenDemoForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const id = document.getElementById("screenSigninUser").value;
-    const pw = document.getElementById("screenSigninPass").value;
-    if (!id.trim() || !pw) {
-        showAuthAlert("screenAuthAlert", "Please enter your username and password.", "error");
+    const res = resolveDemoUser(document.getElementById("screenDemoHandle").value);
+    if (res.error) {
+        showAuthAlert("screenAuthAlert", res.error, "error");
         return;
     }
-    const match = resolveDemoUser(id);
-    setLoggedInUser(match);
-    showToast(`Welcome @${match.username}!`);
+    setLoggedInUser(res.user);
+    showToast(`Welcome @${res.user.username}!`);
 });
 
 document.getElementById("screenSavedLoginBtn").addEventListener("click", () => {
-    const saved = savedUsers.find((u) => u.username === "Godavari_ammai") || DEFAULT_SAVED_USERS[0];
-    setLoggedInUser(saved);
-    showToast("Signed in as @Godavari_ammai");
+    setLoggedInUser({ ...DEFAULT_USER });
+    showToast("Viewing @Godavari_ammai");
 });
 
 // See all profiles
@@ -1232,10 +1224,8 @@ document.addEventListener("click", (e) => {
 });
 document.getElementById("resetDemoBtn").addEventListener("click", () => {
     localStorage.removeItem(STORAGE.CURRENT_USER);
-    localStorage.removeItem(STORAGE.USERS);
     localStorage.removeItem(STORAGE.POSTS);
     localStorage.removeItem(STORAGE.SUGGESTIONS);
-    savedUsers = [...DEFAULT_SAVED_USERS];
     currentUser = { ...DEFAULT_USER };
     posts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
     suggestions = JSON.parse(JSON.stringify(DEFAULT_SUGGESTIONS));
@@ -1348,18 +1338,26 @@ document.getElementById("editProfileBtn").addEventListener("click", () => {
 document.getElementById("editProfileForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const oldUsername = currentUser.username;
-    const newFullName = document.getElementById("editFullName").value.trim();
-    const newUsername = document.getElementById("editUsername").value.trim().replace(/^@/, "");
-    const newBio = document.getElementById("editBio").value.trim();
-    const newAvatar = document.getElementById("editAvatar").value.trim() || currentUser.avatar;
+    const newFullName = sanitizeTextInput(document.getElementById("editFullName").value, 50);
+    const newUsername = sanitizeTextInput(document.getElementById("editUsername").value, 24).replace(/^@/, "");
+    const newBio = sanitizeTextInput(document.getElementById("editBio").value, 160);
+    const rawAvatar = document.getElementById("editAvatar").value.trim();
 
-    if (!newFullName || !newUsername) return;
+    if (!newFullName || !/^[a-zA-Z0-9._]{2,24}$/.test(newUsername)) {
+        showToast("Enter a valid display name and username (2-24 chars).");
+        return;
+    }
+    if (rawAvatar && !isAllowedImageUrl(rawAvatar)) {
+        showToast("Please enter a valid http(s) or images/ avatar URL.");
+        return;
+    }
+    const newAvatar = rawAvatar ? sanitizeUrl(rawAvatar, currentUser.avatar) : currentUser.avatar;
 
     currentUser.fullName = newFullName;
     currentUser.username = newUsername;
     currentUser.bio = newBio;
     currentUser.avatar = newAvatar;
-    currentUser.website = `instagram.com/${newUsername}`;
+    currentUser.website = `godavarimoments.demo/${newUsername}`;
 
     posts.forEach((p) => {
         if (p.username.toLowerCase() === oldUsername.toLowerCase()) {
@@ -1367,16 +1365,6 @@ document.getElementById("editProfileForm").addEventListener("submit", (e) => {
             p.avatar = newAvatar;
         }
     });
-
-    const savedMatch = savedUsers.find((u) => u.username.toLowerCase() === oldUsername.toLowerCase());
-    if (savedMatch) {
-        savedMatch.username = newUsername;
-        savedMatch.fullName = newFullName;
-        savedMatch.bio = newBio;
-        savedMatch.avatar = newAvatar;
-        savedMatch.website = currentUser.website;
-        saveJson(STORAGE.USERS, savedUsers);
-    }
 
     saveJson(STORAGE.CURRENT_USER, currentUser);
     saveJson(STORAGE.POSTS, posts);
@@ -1399,18 +1387,25 @@ document.getElementById("presetChips").addEventListener("click", (e) => {
 
 document.getElementById("createPostForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const location = document.getElementById("newPostLocation").value.trim();
-    const image = document.getElementById("newPostImage").value.trim();
-    const caption = document.getElementById("newPostCaption").value.trim();
-    if (!image || !caption) return;
+    const location = sanitizeTextInput(document.getElementById("newPostLocation").value, 80);
+    const rawImage = document.getElementById("newPostImage").value.trim();
+    const caption = sanitizeTextInput(document.getElementById("newPostCaption").value, 500);
+    if (!isAllowedImageUrl(rawImage)) {
+        showToast("Please use a valid http(s) or images/ photo URL.");
+        return;
+    }
+    if (!caption) {
+        showToast("Please enter a caption for your post.");
+        return;
+    }
 
     const newPost = {
         id: "user-post-" + Date.now(),
         username: currentUser.username,
-        avatar: currentUser.avatar || FALLBACK_AVATAR,
+        avatar: sanitizeUrl(currentUser.avatar, FALLBACK_AVATAR),
         location: location || "Godavari, Andhra Pradesh",
         time: "Just now",
-        image: image,
+        image: sanitizeUrl(rawImage, FALLBACK_IMG),
         caption: caption,
         likes: 1,
         liked: true,
@@ -1480,7 +1475,7 @@ document.addEventListener("keydown", (e) => {
 
 applyTheme(currentTheme);
 
-if (localStorage.getItem(STORAGE.LOGGED_OUT) === "true") {
+if (localStorage.getItem(STORAGE.DEMO_EXIT) === "true") {
     document.getElementById("appShell").classList.add("hidden");
     document.getElementById("authScreen").classList.remove("hidden");
 } else {
