@@ -49,7 +49,7 @@ const DEFAULT_USER = {
     email: "godavari.ammai@example.com",
     avatar: "images/sankranti-4.jpg",
     bio: "Konaseema pilla 🌴 | Sankranti Muggulu, Bhogi Mantalu & Godavari Ruchulu 📸✨ | Rajahmundry 🌊",
-    website: "instagram.com/Godavari_ammai",
+    website: "godavarigram.demo/Godavari_ammai",
     followers: 4820,
     following: 318
 };
@@ -476,7 +476,7 @@ function setLoggedInUser(userObj) {
         email: userObj.email || "",
         avatar: userObj.avatar || "images/sankranti-4.jpg",
         bio: userObj.bio || `Hey there! I'm ${userObj.fullName} ✨`,
-        website: userObj.website || `instagram.com/${userObj.username}`,
+        website: userObj.website || `godavarigram.demo/${userObj.username}`,
         followers: typeof userObj.followers === "number" ? userObj.followers : 240,
         following: typeof userObj.following === "number" ? userObj.following : 120
     };
@@ -549,7 +549,7 @@ function registerNewAccount(email, fullName, usernameRaw, password) {
         password,
         avatar: randomGirl.avatar,
         bio: `Godavari vibes 🌴✨ | ${fullName.trim()}`,
-        website: `instagram.com/${cleanUsername}`,
+        website: `godavarigram.demo/${cleanUsername}`,
         followers: 145,
         following: 88
     };
@@ -591,7 +591,7 @@ function syncUserUI() {
     document.getElementById("profileUsername").textContent = currentUser.username;
     document.getElementById("profileFullName").textContent = currentUser.fullName;
     document.getElementById("profileBioText").textContent = currentUser.bio || "";
-    document.getElementById("profileWebsite").textContent = currentUser.website || `instagram.com/${currentUser.username}`;
+    document.getElementById("profileWebsite").textContent = currentUser.website || `godavarigram.demo/${currentUser.username}`;
 
     document.getElementById("statPostsCount").textContent = getUserPosts().length.toLocaleString();
     document.getElementById("statFollowersCount").textContent = Number(currentUser.followers || 0).toLocaleString();
@@ -1039,14 +1039,14 @@ document.getElementById("menuThemeBtn").addEventListener("click", () => {
     document.getElementById("moreMenu").classList.add("hidden");
 });
 
-// Password visibility toggles
+// Passcode visibility toggles
 document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
     btn.addEventListener("click", () => {
         const input = document.getElementById(btn.dataset.togglePw);
         if (!input) return;
-        const isPw = input.type === "password";
-        input.type = isPw ? "text" : "password";
-        btn.textContent = isPw ? "Hide" : "Show";
+        const isMasked = input.classList.contains("masked-passcode");
+        input.classList.toggle("masked-passcode", !isMasked);
+        btn.textContent = isMasked ? "Hide" : "Show";
     });
 });
 
@@ -1172,10 +1172,10 @@ document.getElementById("screenAuthToggleBtn").addEventListener("click", () => {
     document.getElementById("screenSigninForm").classList.toggle("hidden", isSigninVisible);
     document.getElementById("screenSignupForm").classList.toggle("hidden", !isSigninVisible);
     document.getElementById("authScreenSubtitle").textContent = isSigninVisible
-        ? "Sign up to join Sankranti celebrations in Godavari."
-        : "Sign in to see Sankranti photos from Godavari.";
-    document.getElementById("screenAuthToggleText").textContent = isSigninVisible ? "Have an account?" : "Don't have an account?";
-    document.getElementById("screenAuthToggleBtn").textContent = isSigninVisible ? "Log in" : "Sign up";
+        ? "Create a local demo profile for Sankranti gallery."
+        : "Local demo gallery · Sankranti photos from Godavari.";
+    document.getElementById("screenAuthToggleText").textContent = isSigninVisible ? "Have a demo profile?" : "Don't have a demo profile?";
+    document.getElementById("screenAuthToggleBtn").textContent = isSigninVisible ? "Enter Demo" : "Create one";
 });
 
 document.getElementById("screenSigninForm").addEventListener("submit", (e) => {
@@ -1360,7 +1360,7 @@ document.getElementById("editProfileForm").addEventListener("submit", (e) => {
     currentUser.username = newUsername;
     currentUser.bio = newBio;
     currentUser.avatar = newAvatar;
-    currentUser.website = `instagram.com/${newUsername}`;
+    currentUser.website = `godavarigram.demo/${newUsername}`;
 
     posts.forEach((p) => {
         if (p.username.toLowerCase() === oldUsername.toLowerCase()) {

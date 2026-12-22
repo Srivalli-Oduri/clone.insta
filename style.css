@@ -1720,6 +1720,10 @@ textarea.dark-input {
     padding-right: 54px;
 }
 
+.masked-passcode {
+    -webkit-text-security: disc;
+}
+
 .toggle-password {
     position: absolute;
     right: 12px;
