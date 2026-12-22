@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>GodavariGram · Godavari_ammai</title>
+    <title>Instagram · Godavari_ammai</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,9 +18,9 @@
     <!-- LEFT SIDEBAR -->
     <aside class="sidebar">
 
-        <a href="#" class="logo-link" id="logoLink" aria-label="GodavariGram Home">
-            <i class="fa-solid fa-camera-retro logo-icon"></i>
-            <span class="logo-text">GodavariGram</span>
+        <a href="#" class="logo-link" id="logoLink" aria-label="Instagram Home">
+            <i class="fa-brands fa-instagram logo-icon"></i>
+            <span class="logo-text">Instagram</span>
         </a>
 
         <nav>
@@ -133,7 +133,7 @@
         <!-- TOP BAR WITH LIGHT/DARK MODE SWITCH BUTTON -->
         <header class="top-utility-bar">
             <div class="top-bar-left">
-                <a href="#" class="logo-text top-mobile-logo" id="mobileLogo">GodavariGram</a>
+                <a href="#" class="logo-text top-mobile-logo" id="mobileLogo">Instagram</a>
                 <span class="festival-pill">
                     <i class="fa-solid fa-sun"></i>
                     Sankranti Special · Godavari
@@ -189,7 +189,7 @@
                 <p class="footer-text">
                     About · Help · Sankranti · Konaseema · Rajahmundry · Privacy · Terms · Locations · Telugu
                 </p>
-                <p class="footer-copy">© 2026 GODAVARIGRAM · DEMO PROJECT</p>
+                <p class="footer-copy">© 2026 INSTAGRAM CLONE</p>
 
             </aside>
 
@@ -214,7 +214,7 @@
 
                         <div class="profile-stats">
                             <button type="button" class="stat-item" id="statPostsBtn">
-                                <strong id="statPostsCount">3</strong> posts
+                                <strong id="statPostsCount">4</strong> posts
                             </button>
                             <button type="button" class="stat-item" id="statFollowersBtn">
                                 <strong id="statFollowersCount">4,820</strong> followers
@@ -227,7 +227,7 @@
                         <div class="profile-bio">
                             <div class="bio-name" id="profileFullName">Godavari Ammai 🌾✨</div>
                             <div id="profileBioText">Konaseema pilla 🌴 | Sankranti Muggulu, Bhogi Mantalu &amp; Godavari Ruchulu 📸✨ | Rajahmundry 🌊</div>
-                            <a href="#" class="bio-link" id="profileWebsite" onclick="return false;">godavarigram.demo/Godavari_ammai</a>
+                            <a href="#" class="bio-link" id="profileWebsite" onclick="return false;">instagram.com/Godavari_ammai</a>
                         </div>
                     </div>
                 </div>
@@ -467,49 +467,28 @@
         <div class="ig-modal-body">
             <div class="auth-alert" id="modalAuthAlert" role="alert"></div>
 
-            <!-- Sign In Form (Local Demo Only) -->
+            <!-- Sign In Form -->
             <form class="auth-form" id="modalSigninForm" autocomplete="off" novalidate>
                 <div class="dark-field" style="margin-bottom: 0;">
-                    <label for="modalSigninUser">Demo Username</label>
-                    <input type="text" id="modalSigninUser" class="dark-input" placeholder="Enter demo username" autocomplete="off" required>
+                    <label for="modalSigninUser">Username</label>
+                    <input type="text" id="modalSigninUser" class="dark-input" placeholder="Username or email" autocomplete="off" required>
                 </div>
                 <div class="dark-field" style="margin-bottom: 0;">
-                    <label for="modalSigninPass">Demo Passcode</label>
+                    <label for="modalSigninPass">Password</label>
                     <div class="password-field">
-                        <input type="text" id="modalSigninPass" class="dark-input masked-passcode" placeholder="Enter demo passcode" autocomplete="off" required>
+                        <input type="text" id="modalSigninPass" class="dark-input masked-passcode" placeholder="Password" autocomplete="off" required>
                         <button type="button" class="toggle-password" data-toggle-pw="modalSigninPass">Show</button>
                     </div>
                 </div>
-                <button type="submit" class="auth-submit">Continue</button>
+                <button type="submit" class="auth-submit">Log in</button>
             </form>
 
-            <!-- Sign Up Form (hidden by default) -->
-            <form class="auth-form hidden" id="modalSignupForm" autocomplete="off" novalidate>
-                <input type="text" id="modalSignupEmail" class="dark-input" placeholder="Demo email (local only)" autocomplete="off" required>
-                <input type="text" id="modalSignupFullName" class="dark-input" placeholder="Display Name" autocomplete="off" required>
-                <input type="text" id="modalSignupUser" class="dark-input" placeholder="Username" autocomplete="off" required>
-                <div class="password-field">
-                    <input type="text" id="modalSignupPass" class="dark-input masked-passcode" placeholder="Demo passcode (min 6 chars)" autocomplete="off" required>
-                    <button type="button" class="toggle-password" data-toggle-pw="modalSignupPass">Show</button>
-                </div>
-                <button type="submit" class="auth-submit">Create &amp; Switch</button>
-            </form>
-
-            <div class="auth-divider">SAVED ACCOUNT</div>
+            <div class="auth-divider">OR</div>
 
             <button type="button" class="demo-login-btn" id="modalSavedLoginBtn">
                 <img src="images/sankranti-4.jpg" alt="Godavari_ammai" class="saved-mini-avatar">
                 <span>Continue as <strong>Godavari_ammai</strong></span>
             </button>
-
-            <p class="auth-hint">
-                Saved credentials: <code>Godavari_ammai</code> / <code>password123</code>
-            </p>
-
-            <div class="auth-modal-toggle">
-                <span id="modalAuthToggleText">Need a new account?</span>
-                <button type="button" class="link-btn" id="modalAuthToggleBtn">Sign up</button>
-            </div>
         </div>
     </div>
 </div>
@@ -526,56 +505,34 @@
     <div class="auth-wrapper">
         <div class="auth-card">
             <div class="auth-brand">
-                <i class="fa-solid fa-camera-retro brand-icon"></i>
-                <h1>GodavariGram</h1>
+                <i class="fa-brands fa-instagram brand-icon"></i>
+                <h1>Instagram</h1>
             </div>
 
-            <p class="auth-subtitle" id="authScreenSubtitle">Local demo gallery · Sankranti photos from Godavari.</p>
+            <p class="auth-subtitle" id="authScreenSubtitle">Sign in to see Sankranti photos from Godavari.</p>
 
             <div class="auth-alert" id="screenAuthAlert" role="alert"></div>
 
             <!-- Sign In -->
             <form class="auth-form" id="screenSigninForm" autocomplete="off" novalidate>
-                <input type="text" id="screenSigninUser" class="dark-input" placeholder="Demo username" autocomplete="off" required>
+                <input type="text" id="screenSigninUser" class="dark-input" placeholder="Username or email" autocomplete="off" required>
                 <div class="password-field">
-                    <input type="text" id="screenSigninPass" class="dark-input masked-passcode" placeholder="Demo passcode" autocomplete="off" required>
+                    <input type="text" id="screenSigninPass" class="dark-input masked-passcode" placeholder="Password" autocomplete="off" required>
                     <button type="button" class="toggle-password" data-toggle-pw="screenSigninPass">Show</button>
                 </div>
-                <button type="submit" class="auth-submit">Enter Demo</button>
+                <button type="submit" class="auth-submit">Log in</button>
             </form>
 
-            <!-- Sign Up -->
-            <form class="auth-form hidden" id="screenSignupForm" autocomplete="off" novalidate>
-                <input type="text" id="screenSignupEmail" class="dark-input" placeholder="Demo email (local only)" autocomplete="off" required>
-                <input type="text" id="screenSignupFullName" class="dark-input" placeholder="Display Name" autocomplete="off" required>
-                <input type="text" id="screenSignupUser" class="dark-input" placeholder="Username" autocomplete="off" required>
-                <div class="password-field">
-                    <input type="text" id="screenSignupPass" class="dark-input masked-passcode" placeholder="Demo passcode (min 6 chars)" autocomplete="off" required>
-                    <button type="button" class="toggle-password" data-toggle-pw="screenSignupPass">Show</button>
-                </div>
-                <button type="submit" class="auth-submit">Create Demo Profile</button>
-            </form>
-
-            <div class="auth-divider">SAVED DEMO ACCOUNT</div>
+            <div class="auth-divider">OR</div>
 
             <button type="button" class="demo-login-btn" id="screenSavedLoginBtn">
                 <img src="images/sankranti-4.jpg" alt="Godavari_ammai" class="saved-mini-avatar">
                 <span>Continue as <strong>Godavari_ammai</strong></span>
             </button>
-
-            <p class="auth-hint">
-                Saved local demo: <code>Godavari_ammai</code> / <code>password123</code><br>
-                <small>Runs 100% locally in your browser.</small>
-            </p>
-        </div>
-
-        <div class="auth-switch-card">
-            <span id="screenAuthToggleText">Don't have a demo profile?</span>
-            <button type="button" class="link-btn" id="screenAuthToggleBtn">Create one</button>
         </div>
 
         <div class="auth-footer">
-            <span>© 2026 GODAVARIGRAM · STATIC DEMO</span>
+            <span>© 2026 INSTAGRAM CLONE</span>
         </div>
     </div>
 </main>

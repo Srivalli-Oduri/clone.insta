@@ -9,7 +9,7 @@ const STORAGE = {
     CURRENT_USER: "ig_godavari_current_user_v3",
     USERS: "ig_godavari_users_v3",
     LOGGED_OUT: "ig_godavari_logged_out_v3",
-    POSTS: "ig_godavari_posts_v3",
+    POSTS: "ig_godavari_posts_v6",
     SUGGESTIONS: "ig_godavari_suggestions_v3"
 };
 
@@ -49,7 +49,7 @@ const DEFAULT_USER = {
     email: "godavari.ammai@example.com",
     avatar: "images/sankranti-4.jpg",
     bio: "Konaseema pilla 🌴 | Sankranti Muggulu, Bhogi Mantalu & Godavari Ruchulu 📸✨ | Rajahmundry 🌊",
-    website: "godavarigram.demo/Godavari_ammai",
+    website: "instagram.com/Godavari_ammai",
     followers: 4820,
     following: 318
 };
@@ -116,96 +116,61 @@ const GIRL_PROFILES = [
     }
 ];
 
+const HIGHLIGHTS_DATA = {
+    pongal: {
+        title: "Pongali 🍚",
+        location: "Amalapuram, Konaseema",
+        image: "images/sankranti-1.jpg",
+        caption: "Clay pot Bellam Pongali simmering beside marigold garlands & fresh sugarcane 🌾🔥"
+    },
+    puja: {
+        title: "Sankranti 🌸",
+        location: "Rajahmundry, East Godavari",
+        image: "images/sankranti-2.jpg",
+        caption: "New harvest rice, fresh turmeric & flower-decked clay pot for Sankranti puja 🙏💛"
+    },
+    bhogi: {
+        title: "Bhogi 🔥",
+        location: "Konaseema",
+        image: "images/sankranti-3.jpg",
+        caption: "Bhogi Mantalu at dawn with colorful logs & marigold petals 🔥🌈"
+    },
+    ghat: {
+        title: "Godavari 🌊",
+        location: "Godavari Pushkar Ghat, Rajahmundry",
+        image: "images/sankranti-4.jpg",
+        caption: "Morning steps down the Godavari ghat in pattu saree & mallepoolu 🌿🌊"
+    }
+};
+
 const STORIES_DATA = [
     {
         username: "Godavari_ammai",
         avatar: "images/sankranti-4.jpg",
-        location: "Godavari Ghat, Rajahmundry",
-        time: "Your story · 15m",
-        image: "images/sankranti-4.jpg",
-        caption: "Morning steps down the Godavari ghat in pattu saree & mallepoolu 🌸🌊 #GodavariAmmai",
         isOwn: true
     },
-    {
-        username: "ramani_oduri",
-        avatar: GIRL_PROFILES[0].avatar,
-        location: GIRL_PROFILES[0].location,
-        time: "30m",
-        image: "images/sankranti-3.jpg",
-        caption: "Bhogi Mantalu glowing bright at 5 AM! Happy Bhogi everyone 🔥🌼"
-    },
-    {
-        username: "harsha_oduri",
-        avatar: GIRL_PROFILES[1].avatar,
-        location: GIRL_PROFILES[1].location,
-        time: "1h",
-        image: "images/sankranti-1.jpg",
-        caption: "Pongali simmering over clay hearth with sugarcane & marigold garlands 🍚✨"
-    },
-    {
-        username: "satwika_pangam",
-        avatar: GIRL_PROFILES[2].avatar,
-        location: GIRL_PROFILES[2].location,
-        time: "2h",
-        image: "images/sankranti-2.jpg",
-        caption: "Sankranti morning naivedyam, fresh turmeric & new harvest rice 🙏💛"
-    },
-    {
-        username: "pavani_addala",
-        avatar: GIRL_PROFILES[3].avatar,
-        location: GIRL_PROFILES[3].location,
-        time: "3h",
-        image: "images/sankranti-1.jpg",
-        caption: "Traditional Sankranti kitchen vibes with jaggery and fresh harvest 🍯🔥"
-    },
-    {
-        username: "srivalli_oduri",
-        avatar: GIRL_PROFILES[4].avatar,
-        location: GIRL_PROFILES[4].location,
-        time: "4h",
-        image: "images/sankranti-3.jpg",
-        caption: "Colorful painted logs for Bhogi Mantalu in Godavari 🔥🌈"
-    },
-    {
-        username: "ramya_anala",
-        avatar: GIRL_PROFILES[5].avatar,
-        location: GIRL_PROFILES[5].location,
-        time: "5h",
-        image: "images/sankranti-2.jpg",
-        caption: "Decorated clay pot and jasmine flowers for Pedda Panduga 🌸🙏"
-    },
-    {
-        username: "sweety_mutyala",
-        avatar: GIRL_PROFILES[6].avatar,
-        location: GIRL_PROFILES[6].location,
-        time: "6h",
-        image: "images/sankranti-4.jpg",
-        caption: "Peaceful Sankranti morning by the Godavari steps 🌴🌊"
-    },
-    {
-        username: "bhargavi_kola",
-        avatar: GIRL_PROFILES[7].avatar,
-        location: GIRL_PROFILES[7].location,
-        time: "7h",
-        image: "images/sankranti-1.jpg",
-        caption: "Pattu saree, mallepoolu & hot Bellam Pongali 🌸✨"
-    }
+    ...GIRL_PROFILES.map((g) => ({
+        username: g.username,
+        avatar: g.avatar,
+        isOwn: false
+    }))
 ];
 
 const DEFAULT_POSTS = [
+    // --- PROFILE POSTS (belonging to Godavari_ammai) ---
     {
         id: "own-1",
         username: "Godavari_ammai",
         avatar: "images/sankranti-4.jpg",
         location: "Amalapuram, Konaseema",
-        time: "25m",
+        time: "2h",
         image: "images/sankranti-1.jpg",
         caption: "Clay pot Bellam Pongali simmering beside marigold garlands & fresh sugarcane 🌾🔥 True Sankranti mornings in Konaseema! #Sankranti #GodavariAmmai #Pongali",
         likes: 2840,
         liked: true,
-        saved: true,
+        saved: false,
         isOwn: true,
-        showInFeed: true,
+        showInFeed: false,
         comments: [
             { username: "ramani_oduri", avatar: GIRL_PROFILES[0].avatar, text: "Enta traditional ga undi andi! Happy Sankranti 🌾✨" },
             { username: "satwika_pangam", avatar: GIRL_PROFILES[2].avatar, text: "Pattu saree & mallepoolu look gorgeous 😍🌸" }
@@ -216,53 +181,159 @@ const DEFAULT_POSTS = [
         username: "Godavari_ammai",
         avatar: "images/sankranti-4.jpg",
         location: "Rajahmundry, East Godavari",
-        time: "2h",
+        time: "1d",
         image: "images/sankranti-2.jpg",
         caption: "New harvest rice, fresh turmeric, coconut & flower-decked clay pot for Sankranti puja 🙏💛 May Pedda Panduga bring abundance to every home!",
         likes: 2190,
         liked: false,
         saved: false,
         isOwn: true,
-        showInFeed: true,
+        showInFeed: false,
         comments: [
             { username: "harsha_oduri", avatar: GIRL_PROFILES[1].avatar, text: "So auspicious & peaceful! Happy Sankranti 🌸" },
             { username: "pavani_addala", avatar: GIRL_PROFILES[3].avatar, text: "Sankranti shubhakankshalu! 🙏" }
         ]
     },
     {
-        id: "feed-1",
-        username: "ramani_oduri",
-        avatar: GIRL_PROFILES[0].avatar,
-        location: "Konaseema, East Godavari",
-        time: "4h",
-        image: "images/sankranti-3.jpg",
-        caption: "Bhogi Mantalu at dawn! 🔥🌈 Colorful painted logs surrounded by marigold petals — welcoming Sankranti warmth with the whole street in Konaseema!",
-        likes: 3120,
-        liked: true,
-        saved: true,
-        isOwn: false,
-        showInFeed: true,
-        comments: [
-            { username: "Godavari_ammai", avatar: "images/sankranti-4.jpg", text: "Bhogi mantalu glow is unbeatable 🔥🌼" },
-            { username: "srivalli_oduri", avatar: GIRL_PROFILES[4].avatar, text: "Happy Bhogi Ramani! 🔥💛" }
-        ]
-    },
-    {
         id: "own-3",
         username: "Godavari_ammai",
         avatar: "images/sankranti-4.jpg",
+        location: "Konaseema, East Godavari",
+        time: "2d",
+        image: "images/sankranti-3.jpg",
+        caption: "Bhogi Mantalu at dawn! 🔥🌈 Colorful painted logs surrounded by marigold petals — welcoming Sankranti warmth!",
+        likes: 3120,
+        liked: true,
+        saved: false,
+        isOwn: true,
+        showInFeed: false,
+        comments: [
+            { username: "srivalli_oduri", avatar: GIRL_PROFILES[4].avatar, text: "Happy Bhogi! 🔥💛" }
+        ]
+    },
+    {
+        id: "own-4",
+        username: "Godavari_ammai",
+        avatar: "images/sankranti-4.jpg",
         location: "Godavari Pushkar Ghat, Rajahmundry",
-        time: "6h",
+        time: "4d",
         image: "images/sankranti-4.jpg",
         caption: "Walking down the quiet stone ghat steps with jasmine flowers in my hair & lush green trees overhead 🌿🌊✨ #Godavari #Rajahmundry #SankrantiVibes",
         likes: 3645,
         liked: true,
         saved: false,
         isOwn: true,
-        showInFeed: true,
+        showInFeed: false,
         comments: [
             { username: "ramya_anala", avatar: GIRL_PROFILES[5].avatar, text: "Pure Godavari aesthetic! 💚✨" },
             { username: "bhargavi_kola", avatar: GIRL_PROFILES[7].avatar, text: "New DP adirindi! 🌊🌸" }
+        ]
+    },
+
+    // --- HOME FEED POSTS (OTHER GODAVARI MEMBERS' POSTS) ---
+    {
+        id: "feed-1",
+        username: "ramani_oduri",
+        avatar: GIRL_PROFILES[0].avatar,
+        location: "Amalapuram, Konaseema",
+        time: "25m",
+        image: "images/ramani-post.jpg",
+        caption: "Golden Talambralu shower, pattu saree & mallepoolu — pure Telugu traditional magic ✨💛🌸",
+        likes: 3420,
+        liked: false,
+        saved: false,
+        isOwn: false,
+        showInFeed: true,
+        comments: [
+            { username: "Godavari_ammai", avatar: "images/sankranti-4.jpg", text: "Such a divine click Ramani! ✨💛" },
+            { username: "srivalli_oduri", avatar: GIRL_PROFILES[4].avatar, text: "Absolutely glowing!! 🌸" }
+        ]
+    },
+    {
+        id: "feed-2",
+        username: "harsha_oduri",
+        avatar: GIRL_PROFILES[1].avatar,
+        location: "Uppada Coast, East Godavari",
+        time: "1h",
+        image: "images/harsha-post.jpg",
+        caption: "Golden sunrise reflections over the calm coastal waves 🌅🌊✨ Morning peace by the shore.",
+        likes: 1890,
+        liked: true,
+        saved: false,
+        isOwn: false,
+        showInFeed: true,
+        comments: [
+            { username: "satwika_pangam", avatar: GIRL_PROFILES[2].avatar, text: "So serene Harsha! 😍🌅" }
+        ]
+    },
+    {
+        id: "feed-3",
+        username: "srivalli_oduri",
+        avatar: GIRL_PROFILES[4].avatar,
+        location: "Kovvur, Godavari Bank",
+        time: "2h",
+        image: "images/srivalli-post.jpg",
+        caption: "Pattu saree with gold zari, silver pattilu & gorintaku — festive mornings in Godavari ❤️🌺✨",
+        likes: 2310,
+        liked: false,
+        saved: false,
+        isOwn: false,
+        showInFeed: true,
+        comments: [
+            { username: "sweety_mutyala", avatar: GIRL_PROFILES[6].avatar, text: "Gorintaku & pattilu look so classic ❤️" },
+            { username: "Godavari_ammai", avatar: "images/sankranti-4.jpg", text: "Pure traditional elegance Srivalli ✨" }
+        ]
+    },
+    {
+        id: "feed-4",
+        username: "satwika_pangam",
+        avatar: GIRL_PROFILES[2].avatar,
+        location: "Kakinada, East Godavari",
+        time: "3h",
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Kites_flying_on_sankranti_festival_day.JPG/960px-Kites_flying_on_sankranti_festival_day.JPG",
+        caption: "Sky painted with hundreds of colorful patangulu! 🪁☀️ Sankranti afternoon on the terrace with friends and festival songs!",
+        likes: 2150,
+        liked: false,
+        saved: false,
+        isOwn: false,
+        showInFeed: true,
+        comments: [
+            { username: "pavani_addala", avatar: GIRL_PROFILES[3].avatar, text: "Which kite won today? 😂🪁" },
+            { username: "Godavari_ammai", avatar: "images/sankranti-4.jpg", text: "So fun! Happy Sankranti Satwika ☀️" }
+        ]
+    },
+    {
+        id: "feed-5",
+        username: "pavani_addala",
+        avatar: GIRL_PROFILES[3].avatar,
+        location: "Bhimavaram, West Godavari",
+        time: "5h",
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Ariselu.jpg/960px-Ariselu.jpg",
+        caption: "Fresh hot Ghee Nuvvula Ariselu straight from the kitchen! 🍯🥥 Sankranti pindi vantalu are pure love 😋",
+        likes: 2490,
+        liked: false,
+        saved: false,
+        isOwn: false,
+        showInFeed: true,
+        comments: [
+            { username: "ramya_anala", avatar: GIRL_PROFILES[5].avatar, text: "Send one box to Tanuku please! 😂🍯" }
+        ]
+    },
+    {
+        id: "feed-6",
+        username: "bhargavi_kola",
+        avatar: GIRL_PROFILES[7].avatar,
+        location: "Narsapur, Godavari",
+        time: "8h",
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Konaseema.jpg/960px-Konaseema.jpg",
+        caption: "Morning breeze through coconut palms & lush green paddy fields — Godavari during Sankranti feels like heaven 🌴🌾💚",
+        likes: 2980,
+        liked: false,
+        saved: false,
+        isOwn: false,
+        showInFeed: true,
+        comments: [
+            { username: "ramani_oduri", avatar: GIRL_PROFILES[0].avatar, text: "Mana Godavari beauty is unmatched 🌴✨" }
         ]
     }
 ];
@@ -476,7 +547,7 @@ function setLoggedInUser(userObj) {
         email: userObj.email || "",
         avatar: userObj.avatar || "images/sankranti-4.jpg",
         bio: userObj.bio || `Hey there! I'm ${userObj.fullName} ✨`,
-        website: userObj.website || `godavarigram.demo/${userObj.username}`,
+        website: userObj.website || `instagram.com/${userObj.username}`,
         followers: typeof userObj.followers === "number" ? userObj.followers : 240,
         following: typeof userObj.following === "number" ? userObj.following : 120
     };
@@ -511,62 +582,49 @@ function signOutUser() {
     document.getElementById("screenSigninPass").value = "";
 }
 
-function authenticateCredentials(identifier, password) {
-    const idLower = identifier.trim().toLowerCase();
-    return savedUsers.find(
-        (u) =>
-            (u.username.toLowerCase() === idLower ||
-                (u.email && u.email.toLowerCase() === idLower)) &&
-            u.password === password
-    );
-}
+function resolveDemoUser(identifier) {
+    const raw = identifier.trim().replace(/^@/, "");
+    const idLower = raw.toLowerCase();
 
-function registerNewAccount(email, fullName, usernameRaw, password) {
-    const cleanUsername = usernameRaw.trim().replace(/^@/, "");
-    if (!email || !fullName || !cleanUsername || !password) {
-        return { error: "Please fill in all fields." };
-    }
-    if (!/^[a-zA-Z0-9._]{3,24}$/.test(cleanUsername)) {
-        return { error: "Username must be 3-24 characters (letters, numbers, dots, underscores)." };
-    }
-    if (password.length < 6) {
-        return { error: "Password must be at least 6 characters long." };
-    }
-    const exists = savedUsers.some(
+    const savedMatch = savedUsers.find(
         (u) =>
-            u.username.toLowerCase() === cleanUsername.toLowerCase() ||
-            (u.email && u.email.toLowerCase() === email.trim().toLowerCase())
+            u.username.toLowerCase() === idLower ||
+            (u.email && u.email.toLowerCase() === idLower)
     );
-    if (exists) {
-        return { error: "That username or email is already registered. Please log in." };
+    if (savedMatch) return savedMatch;
+
+    const girlMatch = GIRL_PROFILES.find(
+        (g) => g.username.toLowerCase() === idLower || g.fullName.toLowerCase() === idLower
+    );
+    if (girlMatch) {
+        return {
+            username: girlMatch.username,
+            fullName: girlMatch.fullName,
+            avatar: girlMatch.avatar,
+            bio: `${girlMatch.location} 🌴 | Sankranti Vibes ✨`,
+            website: `instagram.com/${girlMatch.username}`,
+            followers: 1240,
+            following: 210
+        };
     }
 
     const randomGirl = GIRL_PROFILES[Math.floor(Math.random() * GIRL_PROFILES.length)];
-    const newUser = {
-        username: cleanUsername,
-        fullName: fullName.trim(),
-        email: email.trim(),
-        password,
+    return {
+        username: raw,
+        fullName: raw,
         avatar: randomGirl.avatar,
-        bio: `Godavari vibes 🌴✨ | ${fullName.trim()}`,
-        website: `godavarigram.demo/${cleanUsername}`,
-        followers: 145,
-        following: 88
+        bio: `Godavari Sankranti Vibes 🌾✨`,
+        website: `instagram.com/${raw}`,
+        followers: 320,
+        following: 145
     };
-    savedUsers.push(newUser);
-    saveJson(STORAGE.USERS, savedUsers);
-    return { user: newUser };
 }
 
 function openSwitchAccountModal() {
     clearAuthAlert("modalAuthAlert");
     document.getElementById("modalSigninUser").value = "";
     document.getElementById("modalSigninPass").value = "";
-    document.getElementById("modalSigninForm").classList.remove("hidden");
-    document.getElementById("modalSignupForm").classList.add("hidden");
     document.getElementById("switchModalTitle").textContent = "Switch account";
-    document.getElementById("modalAuthToggleText").textContent = "Need a new account?";
-    document.getElementById("modalAuthToggleBtn").textContent = "Sign up";
     openModal("switchAccountModal");
 }
 
@@ -591,7 +649,7 @@ function syncUserUI() {
     document.getElementById("profileUsername").textContent = currentUser.username;
     document.getElementById("profileFullName").textContent = currentUser.fullName;
     document.getElementById("profileBioText").textContent = currentUser.bio || "";
-    document.getElementById("profileWebsite").textContent = currentUser.website || `godavarigram.demo/${currentUser.username}`;
+    document.getElementById("profileWebsite").textContent = currentUser.website || `instagram.com/${currentUser.username}`;
 
     document.getElementById("statPostsCount").textContent = getUserPosts().length.toLocaleString();
     document.getElementById("statFollowersCount").textContent = Number(currentUser.followers || 0).toLocaleString();
@@ -616,6 +674,19 @@ function renderStories() {
             </div>
         `;
     }).join("");
+}
+
+function openHighlightViewer(highlightKey) {
+    const hl = HIGHLIGHTS_DATA[highlightKey];
+    if (!hl) return;
+    document.getElementById("storyModalAvatar").src = sanitizeUrl(currentUser.avatar, FALLBACK_AVATAR);
+    document.getElementById("storyModalUsername").textContent = currentUser.username;
+    document.getElementById("storyModalMeta").textContent = `${hl.title} · ${hl.location}`;
+    const storyImg = document.getElementById("storyModalImage");
+    storyImg.src = sanitizeUrl(hl.image, FALLBACK_IMG);
+    storyImg.onerror = () => { storyImg.src = FALLBACK_IMG; };
+    document.getElementById("storyModalCaption").textContent = hl.caption;
+    openModal("storyModal");
 }
 
 function openStoryViewer(idx) {
@@ -1060,13 +1131,6 @@ document.getElementById("rightUserCard").addEventListener("click", showProfileVi
 document.getElementById("rightUserAvatar").addEventListener("click", showProfileView);
 document.getElementById("menuProfileBtn").addEventListener("click", showProfileView);
 
-// Stories click
-document.getElementById("storiesList").addEventListener("click", (e) => {
-    const storyEl = e.target.closest(".story");
-    if (!storyEl) return;
-    openStoryViewer(Number(storyEl.dataset.storyIndex));
-});
-
 // Search panel
 document.getElementById("searchLink").addEventListener("click", () => {
     const panel = document.getElementById("searchPanel");
@@ -1090,9 +1154,7 @@ document.getElementById("searchResults").addEventListener("click", (e) => {
     if (uname.toLowerCase() === currentUser.username.toLowerCase()) {
         showProfileView();
     } else {
-        const storyIdx = STORIES_DATA.findIndex((s) => s.username.toLowerCase() === uname.toLowerCase());
-        if (storyIdx >= 0) openStoryViewer(storyIdx);
-        else showToast(`Viewing @${uname}`);
+        showToast(`@${uname}`);
     }
 });
 
@@ -1115,48 +1177,18 @@ document.getElementById("menuSwitchBtn").addEventListener("click", () => {
 document.getElementById("profileSignOutBtn").addEventListener("click", signOutUser);
 document.getElementById("logoutBtn").addEventListener("click", signOutUser);
 
-// Switch Account Modal: Login / Signup toggle & submit
-document.getElementById("modalAuthToggleBtn").addEventListener("click", () => {
-    clearAuthAlert("modalAuthAlert");
-    const isSigninVisible = !document.getElementById("modalSigninForm").classList.contains("hidden");
-    document.getElementById("modalSigninForm").classList.toggle("hidden", isSigninVisible);
-    document.getElementById("modalSignupForm").classList.toggle("hidden", !isSigninVisible);
-    document.getElementById("switchModalTitle").textContent = isSigninVisible ? "Create account" : "Switch account";
-    document.getElementById("modalAuthToggleText").textContent = isSigninVisible ? "Already have an account?" : "Need a new account?";
-    document.getElementById("modalAuthToggleBtn").textContent = isSigninVisible ? "Log in" : "Sign up";
-});
-
+// Switch Account Modal: Login & Continue as Godavari_ammai
 document.getElementById("modalSigninForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const id = document.getElementById("modalSigninUser").value;
     const pw = document.getElementById("modalSigninPass").value;
     if (!id.trim() || !pw) {
-        showAuthAlert("modalAuthAlert", "Please enter your username/email and password.", "error");
+        showAuthAlert("modalAuthAlert", "Please enter your username and password.", "error");
         return;
     }
-    const match = authenticateCredentials(id, pw);
-    if (!match) {
-        showAuthAlert("modalAuthAlert", "Invalid credentials. Only Godavari_ammai is saved (password123), or sign up.", "error");
-        return;
-    }
+    const match = resolveDemoUser(id);
     setLoggedInUser(match);
     showToast(`Signed in as @${match.username}`);
-});
-
-document.getElementById("modalSignupForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const res = registerNewAccount(
-        document.getElementById("modalSignupEmail").value,
-        document.getElementById("modalSignupFullName").value,
-        document.getElementById("modalSignupUser").value,
-        document.getElementById("modalSignupPass").value
-    );
-    if (res.error) {
-        showAuthAlert("modalAuthAlert", res.error, "error");
-        return;
-    }
-    setLoggedInUser(res.user);
-    showToast(`Welcome @${res.user.username}!`);
 });
 
 document.getElementById("modalSavedLoginBtn").addEventListener("click", () => {
@@ -1165,50 +1197,18 @@ document.getElementById("modalSavedLoginBtn").addEventListener("click", () => {
     showToast("Signed in as @Godavari_ammai");
 });
 
-// Full-page Auth Screen: Login / Signup toggle & submit
-document.getElementById("screenAuthToggleBtn").addEventListener("click", () => {
-    clearAuthAlert("screenAuthAlert");
-    const isSigninVisible = !document.getElementById("screenSigninForm").classList.contains("hidden");
-    document.getElementById("screenSigninForm").classList.toggle("hidden", isSigninVisible);
-    document.getElementById("screenSignupForm").classList.toggle("hidden", !isSigninVisible);
-    document.getElementById("authScreenSubtitle").textContent = isSigninVisible
-        ? "Create a local demo profile for Sankranti gallery."
-        : "Local demo gallery · Sankranti photos from Godavari.";
-    document.getElementById("screenAuthToggleText").textContent = isSigninVisible ? "Have a demo profile?" : "Don't have a demo profile?";
-    document.getElementById("screenAuthToggleBtn").textContent = isSigninVisible ? "Enter Demo" : "Create one";
-});
-
+// Full-page Auth Screen: Login & Continue as Godavari_ammai
 document.getElementById("screenSigninForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const id = document.getElementById("screenSigninUser").value;
     const pw = document.getElementById("screenSigninPass").value;
     if (!id.trim() || !pw) {
-        showAuthAlert("screenAuthAlert", "Please enter your username/email and password.", "error");
+        showAuthAlert("screenAuthAlert", "Please enter your username and password.", "error");
         return;
     }
-    const match = authenticateCredentials(id, pw);
-    if (!match) {
-        showAuthAlert("screenAuthAlert", "Invalid credentials. Try Godavari_ammai / password123 or sign up.", "error");
-        return;
-    }
+    const match = resolveDemoUser(id);
     setLoggedInUser(match);
-    showToast(`Welcome back @${match.username}!`);
-});
-
-document.getElementById("screenSignupForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const res = registerNewAccount(
-        document.getElementById("screenSignupEmail").value,
-        document.getElementById("screenSignupFullName").value,
-        document.getElementById("screenSignupUser").value,
-        document.getElementById("screenSignupPass").value
-    );
-    if (res.error) {
-        showAuthAlert("screenAuthAlert", res.error, "error");
-        return;
-    }
-    setLoggedInUser(res.user);
-    showToast(`Account created for @${res.user.username}!`);
+    showToast(`Welcome @${match.username}!`);
 });
 
 document.getElementById("screenSavedLoginBtn").addEventListener("click", () => {
@@ -1305,7 +1305,7 @@ document.getElementById("profileGrid").addEventListener("click", (e) => {
     openPostViewer(item.dataset.postId);
 });
 
-// Profile highlights click -> open story
+// Profile highlights click -> always open as current user's own highlight
 document.getElementById("profileHighlights").addEventListener("click", (e) => {
     const item = e.target.closest(".highlight-item");
     if (!item) return;
@@ -1313,8 +1313,7 @@ document.getElementById("profileHighlights").addEventListener("click", (e) => {
         openModal("createPostModal");
         return;
     }
-    const map = { pongal: 2, puja: 3, bhogi: 1, ghat: 0 };
-    openStoryViewer(map[item.dataset.highlight] ?? 0);
+    openHighlightViewer(item.dataset.highlight);
 });
 
 // Profile stats click
@@ -1360,7 +1359,7 @@ document.getElementById("editProfileForm").addEventListener("submit", (e) => {
     currentUser.username = newUsername;
     currentUser.bio = newBio;
     currentUser.avatar = newAvatar;
-    currentUser.website = `godavarigram.demo/${newUsername}`;
+    currentUser.website = `instagram.com/${newUsername}`;
 
     posts.forEach((p) => {
         if (p.username.toLowerCase() === oldUsername.toLowerCase()) {
