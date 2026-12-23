@@ -1,8 +1,5 @@
 "use strict";
 
-/* ============================================
-   STORAGE KEYS & FALLBACKS
-   ============================================ */
 
 const STORAGE = {
     THEME: "ig_gm_theme_v1",
@@ -38,9 +35,6 @@ const FALLBACK_AVATAR =
         </svg>`
     );
 
-/* ============================================
-   DEFAULT DEMO PROFILE (NO SENSITIVE DATA)
-   ============================================ */
 
 const DEFAULT_USER = {
     username: "Godavari_ammai",
@@ -52,9 +46,6 @@ const DEFAULT_USER = {
     following: 318
 };
 
-/* ============================================
-   OTHER PROFILES (GIRLS ONLY)
-   ============================================ */
 
 const GIRL_PROFILES = [
     {
@@ -148,7 +139,7 @@ const STORIES_DATA = [
 ];
 
 const DEFAULT_POSTS = [
-    // --- PROFILE POSTS (belonging to Godavari_ammai) ---
+    
     {
         id: "own-1",
         username: "Godavari_ammai",
@@ -221,7 +212,6 @@ const DEFAULT_POSTS = [
         ]
     },
 
-    // --- HOME FEED POSTS (OTHER GODAVARI MEMBERS' POSTS) ---
     {
         id: "feed-1",
         username: "ramani_oduri",
@@ -387,10 +377,6 @@ const REELS_DATA = [
     }
 ];
 
-/* ============================================
-   STATE LOADING & THEME MANAGEMENT
-   ============================================ */
-
 function loadJson(key, fallback) {
     try {
         const raw = localStorage.getItem(key);
@@ -450,9 +436,7 @@ function toggleTheme() {
     showToast(currentTheme === "light" ? "Switched to Light Mode ☀️" : "Switched to Dark Mode 🌙");
 }
 
-/* ============================================
-   HELPERS
-   ============================================ */
+
 
 function escapeHtml(text) {
     return String(text ?? "").replace(/[&<>"']/g, function (char) {
@@ -521,9 +505,6 @@ function getUserPosts() {
     );
 }
 
-/* ============================================
-   DEMO PROFILE SWITCHING (NO CREDENTIALS)
-   ============================================ */
 
 function showAuthAlert(elId, message, type) {
     const el = document.getElementById(elId);
@@ -628,9 +609,6 @@ function openSwitchAccountModal() {
     openModal("switchAccountModal");
 }
 
-/* ============================================
-   SYNC USER INFO ACROSS UI
-   ============================================ */
 
 function syncUserUI() {
     const avatarUrl = sanitizeUrl(currentUser.avatar, FALLBACK_AVATAR);
@@ -656,9 +634,7 @@ function syncUserUI() {
     document.getElementById("statFollowingCount").textContent = Number(currentUser.following || 0).toLocaleString();
 }
 
-/* ============================================
-   RENDER STORIES
-   ============================================ */
+
 
 function renderStories() {
     const container = document.getElementById("storiesList");
@@ -691,9 +667,6 @@ function openHighlightViewer(highlightKey) {
     openModal("storyModal");
 }
 
-/* ============================================
-   RENDER HOME FEED
-   ============================================ */
 
 function renderFeed() {
     const feedEl = document.getElementById("feed");
@@ -775,9 +748,6 @@ function renderFeed() {
     }).join("");
 }
 
-/* ============================================
-   RENDER RIGHT SIDEBAR SUGGESTIONS
-   ============================================ */
 
 function renderSuggestions() {
     const container = document.getElementById("suggestionsList");
@@ -795,9 +765,6 @@ function renderSuggestions() {
     `).join("");
 }
 
-/* ============================================
-   RENDER PROFILE GRID
-   ============================================ */
 
 function renderProfileGrid() {
     const grid = document.getElementById("profileGrid");
@@ -843,9 +810,6 @@ function renderProfileGrid() {
     `).join("");
 }
 
-/* ============================================
-   POST INTERACTIONS (LIKE / SAVE / COMMENT)
-   ============================================ */
 
 function toggleLike(postId) {
     const post = posts.find((p) => p.id === postId);
@@ -890,9 +854,7 @@ function addComment(postId, text) {
     if (activeViewerPostId === postId) updateViewerModal(post);
 }
 
-/* ============================================
-   POST DETAIL VIEWER MODAL
-   ============================================ */
+
 
 function openPostViewer(postId) {
     const post = posts.find((p) => p.id === postId);
@@ -945,9 +907,6 @@ function updateViewerModal(post) {
     commentsContainer.innerHTML = captionHtml + listHtml;
 }
 
-/* ============================================
-   FOLLOWERS / FOLLOWING / STATIC MODALS
-   ============================================ */
 
 function openUserListModal(type) {
     const isFollowers = type === "followers";
@@ -1007,9 +966,6 @@ function renderStaticModals() {
     `).join("");
 }
 
-/* ============================================
-   VIEW SWITCHING (HOME vs PROFILE)
-   ============================================ */
 
 function setActiveNav(id, mobileId) {
     document.querySelectorAll(".sidebar .nav-item").forEach((btn) => btn.classList.remove("active"));
@@ -1048,9 +1004,6 @@ function showProfileView() {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* ============================================
-   SEARCH PANEL
-   ============================================ */
 
 function renderSearchResults(query) {
     const directory = [
@@ -1092,11 +1045,9 @@ function renderSearchResults(query) {
     `).join("");
 }
 
-/* ============================================
-   EVENT LISTENERS
-   ============================================ */
 
-// Global image fallback handler (replaces inline onerror attributes)
+
+
 document.addEventListener("error", (e) => {
     const img = e.target;
     if (!img || img.tagName !== "IMG" || img.dataset.fallbackApplied) return;
@@ -1104,7 +1055,7 @@ document.addEventListener("error", (e) => {
     img.src = img.dataset.fallback === "avatar" ? FALLBACK_AVATAR : FALLBACK_IMG;
 }, true);
 
-// Theme Toggle
+
 document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
 document.getElementById("authThemeToggleBtn").addEventListener("click", toggleTheme);
 document.getElementById("menuThemeBtn").addEventListener("click", () => {
@@ -1112,7 +1063,7 @@ document.getElementById("menuThemeBtn").addEventListener("click", () => {
     document.getElementById("moreMenu").classList.add("hidden");
 });
 
-// Navigation (Desktop & Mobile)
+
 document.getElementById("homeLink").addEventListener("click", showHomeView);
 document.getElementById("mobileHomeBtn").addEventListener("click", showHomeView);
 document.getElementById("logoLink").addEventListener("click", (e) => { e.preventDefault(); showHomeView(); });
@@ -1124,7 +1075,7 @@ document.getElementById("rightUserCard").addEventListener("click", showProfileVi
 document.getElementById("rightUserAvatar").addEventListener("click", showProfileView);
 document.getElementById("menuProfileBtn").addEventListener("click", showProfileView);
 
-// Search panel (Desktop & Mobile)
+
 function toggleSearchPanel() {
     const panel = document.getElementById("searchPanel");
     const isHidden = panel.classList.toggle("hidden");
@@ -1153,7 +1104,7 @@ document.getElementById("searchResults").addEventListener("click", (e) => {
     }
 });
 
-// Sidebar & Mobile action modals
+
 document.getElementById("messagesLink").addEventListener("click", () => openModal("messagesModal"));
 document.getElementById("mobileMessagesBtn").addEventListener("click", () => openModal("messagesModal"));
 document.getElementById("notificationsLink").addEventListener("click", () => openModal("notificationsModal"));
@@ -1162,7 +1113,6 @@ document.getElementById("reelsLink").addEventListener("click", () => openModal("
 document.getElementById("createLink").addEventListener("click", () => openModal("createPostModal"));
 document.getElementById("mobileCreateBtn").addEventListener("click", () => openModal("createPostModal"));
 
-// Demo profile switcher buttons
 document.getElementById("topSwitchBtn").addEventListener("click", openSwitchAccountModal);
 document.getElementById("rightSwitchBtn").addEventListener("click", openSwitchAccountModal);
 document.getElementById("profileSwitchBtn").addEventListener("click", openSwitchAccountModal);
@@ -1171,11 +1121,11 @@ document.getElementById("menuSwitchBtn").addEventListener("click", () => {
     openSwitchAccountModal();
 });
 
-// Exit demo buttons (Profile header + More menu)
+
 document.getElementById("profileSignOutBtn").addEventListener("click", signOutUser);
 document.getElementById("logoutBtn").addEventListener("click", signOutUser);
 
-// Demo Profile Switcher Modal (no credentials)
+
 document.getElementById("modalDemoForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const res = resolveDemoUser(document.getElementById("modalDemoHandle").value);
@@ -1192,7 +1142,7 @@ document.getElementById("modalSavedLoginBtn").addEventListener("click", () => {
     showToast("Viewing @Godavari_ammai");
 });
 
-// Full-page Demo Welcome Screen (no credentials)
+
 document.getElementById("screenDemoForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const res = resolveDemoUser(document.getElementById("screenDemoHandle").value);

@@ -15,7 +15,7 @@
 
 <div class="main-container" id="appShell">
 
-    <!-- LEFT SIDEBAR -->
+   
     <aside class="sidebar">
 
         <a href="#" class="logo-link" id="logoLink" aria-label="Godavari Moments Home">
@@ -112,7 +112,7 @@
 
     </aside>
 
-    <!-- SEARCH PANEL -->
+   
     <aside class="search-panel hidden" id="searchPanel">
         <div class="search-panel-header">
             <h3>Search</h3>
@@ -127,10 +127,9 @@
         <div class="search-results" id="searchResults"></div>
     </aside>
 
-    <!-- RIGHT-SIDE MAIN AREA (TOP BAR + CONTENT) -->
+    
     <div class="main-shell">
 
-        <!-- TOP BAR WITH LIGHT/DARK MODE SWITCH BUTTON -->
         <header class="top-utility-bar">
             <div class="top-bar-left">
                 <a href="#" class="logo-text top-mobile-logo" id="mobileLogo">Godavari Moments</a>
@@ -158,20 +157,20 @@
 
         <main class="content">
 
-            <!-- HOME FEED VIEW -->
+            
             <div class="feed-column" id="homeView">
 
-                <!-- STORIES -->
+                
                 <section class="stories-wrapper">
                     <div class="stories" id="storiesList"></div>
                 </section>
 
-                <!-- POSTS FEED -->
+                
                 <section class="feed" id="feed"></section>
 
             </div>
 
-            <!-- RIGHT SIDEBAR -->
+           
             <aside class="right-sidebar" id="rightSidebar">
 
                 <div class="suggestion-user">
@@ -197,7 +196,7 @@
 
             </aside>
 
-            <!-- PROFILE VIEW -->
+            
             <section class="profile-view hidden" id="profileView">
 
                 <div class="profile-header">
@@ -236,13 +235,13 @@
                     </div>
                 </div>
 
-                <!-- HIGHLIGHTS -->
+                
                 <div class="profile-highlights" id="profileHighlights">
                     <div class="highlight-item" data-highlight="pongal">
                         <div class="highlight-circle">
                             <img src="images/sankranti-1.jpg" alt="Pongali">
                         </div>
-                        <span>Pongali 🍚</span>
+                        <span>Pongal 🍚</span>
                     </div>
                     <div class="highlight-item" data-highlight="puja">
                         <div class="highlight-circle">
@@ -270,7 +269,6 @@
                     </div>
                 </div>
 
-                <!-- PROFILE TABS -->
                 <div class="profile-tabs">
                     <button type="button" class="profile-tab active" data-tab="posts">
                         <i class="fa-solid fa-table-cells"></i>
@@ -296,7 +294,6 @@
 
 </div>
 
-<!-- MOBILE BOTTOM NAVIGATION (VISIBLE BELOW 560px) -->
 <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
     <button type="button" class="mobile-nav-btn active" id="mobileHomeBtn" aria-label="Home">
         <i class="fa-solid fa-house"></i>
@@ -318,7 +315,7 @@
     </button>
 </nav>
 
-<!-- POST DETAIL VIEWER MODAL -->
+
 <div class="ig-modal-backdrop hidden" id="postModal">
     <div class="ig-modal modal-wide">
         <div class="post-viewer">
@@ -371,7 +368,7 @@
     </div>
 </div>
 
-<!-- STORY VIEWER MODAL -->
+
 <div class="ig-modal-backdrop hidden" id="storyModal">
     <div class="ig-modal story-modal-card">
         <div class="story-progress-track">
@@ -398,7 +395,7 @@
     </div>
 </div>
 
-<!-- FOLLOWERS / FOLLOWING / PROFILES LIST MODAL -->
+
 <div class="ig-modal-backdrop hidden" id="listModal">
     <div class="ig-modal">
         <div class="ig-modal-header">
@@ -413,7 +410,7 @@
     </div>
 </div>
 
-<!-- EDIT PROFILE MODAL -->
+
 <div class="ig-modal-backdrop hidden" id="editProfileModal">
     <div class="ig-modal">
         <div class="ig-modal-header">
@@ -446,7 +443,7 @@
     </div>
 </div>
 
-<!-- CREATE SANKRANTI POST MODAL -->
+
 <div class="ig-modal-backdrop hidden" id="createPostModal">
     <div class="ig-modal">
         <div class="ig-modal-header">
@@ -481,7 +478,7 @@
     </div>
 </div>
 
-<!-- DEMO PROFILE SWITCHER MODAL (NO CREDENTIALS COLLECTED) -->
+
 <div class="ig-modal-backdrop hidden" id="switchAccountModal">
     <div class="ig-modal auth-modal-card">
         <div class="ig-modal-header">
@@ -512,7 +509,7 @@
     </div>
 </div>
 
-<!-- DEMO WELCOME SCREEN (NO CREDENTIALS COLLECTED) -->
+
 <main class="auth-page hidden" id="authScreen">
     <div class="auth-topbar">
         <button type="button" class="theme-toggle-btn" id="authThemeToggleBtn" aria-label="Toggle Light and Dark Mode">
@@ -555,7 +552,6 @@
     </div>
 </main>
 
-<!-- MESSAGES MODAL -->
 <div class="ig-modal-backdrop hidden" id="messagesModal">
     <div class="ig-modal">
         <div class="ig-modal-header">
@@ -570,7 +566,7 @@
     </div>
 </div>
 
-<!-- NOTIFICATIONS MODAL -->
+
 <div class="ig-modal-backdrop hidden" id="notificationsModal">
     <div class="ig-modal">
         <div class="ig-modal-header">
@@ -585,7 +581,6 @@
     </div>
 </div>
 
-<!-- REELS MODAL -->
 <div class="ig-modal-backdrop hidden" id="reelsModal">
     <div class="ig-modal">
         <div class="ig-modal-header">
@@ -598,7 +593,6 @@
     </div>
 </div>
 
-<!-- TOAST -->
 <div class="ig-toast hidden" id="igToast"></div>
 
 <script src="script.js"></script>

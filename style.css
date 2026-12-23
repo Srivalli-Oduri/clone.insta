@@ -1,6 +1,4 @@
-/* ============================================
-   INSTAGRAM CLONE — DARK & LIGHT MODE STYLESHEET
-   ============================================ */
+
 
 :root,
 html[data-theme="dark"] {
@@ -133,9 +131,6 @@ img {
     flex-direction: column;
 }
 
-/* ============================================
-   TOP BAR (LIGHT / DARK MODE SWITCH BUTTON)
-   ============================================ */
 
 .top-utility-bar {
     position: sticky;
@@ -256,7 +251,7 @@ html[data-theme="light"] .theme-toggle-btn i {
     right: -4px;
 }
 
-/* Mobile Bottom Nav (shown only below 560px) */
+
 .mobile-bottom-nav {
     display: none;
 }
@@ -289,9 +284,7 @@ html[data-theme="light"] .theme-toggle-btn i {
     border-color: var(--text);
 }
 
-/* ============================================
-   LEFT SIDEBAR
-   ============================================ */
+
 
 .sidebar {
     width: var(--sidebar-width);
@@ -485,9 +478,7 @@ html[data-theme="dark"] .sidebar {
     margin: 6px 4px;
 }
 
-/* ============================================
-   SEARCH DRAWER
-   ============================================ */
+
 
 .search-panel {
     position: fixed;
@@ -621,9 +612,6 @@ html[data-theme="dark"] .sidebar {
     min-width: 0;
 }
 
-/* ============================================
-   STORIES
-   ============================================ */
 
 .stories-wrapper {
     position: relative;
@@ -687,9 +675,7 @@ html[data-theme="dark"] .sidebar {
     text-overflow: ellipsis;
 }
 
-/* ============================================
-   FEED POSTS
-   ============================================ */
+
 
 .feed {
     max-width: 470px;
@@ -916,9 +902,6 @@ html[data-theme="light"] .post {
     color: var(--accent-hover);
 }
 
-/* ============================================
-   RIGHT SIDEBAR
-   ============================================ */
 
 .right-sidebar {
     width: 310px;
@@ -1021,9 +1004,7 @@ html[data-theme="light"] .post {
     letter-spacing: 0.3px;
 }
 
-/* ============================================
-   PROFILE VIEW
-   ============================================ */
+
 
 .profile-view {
     width: 100%;
@@ -1689,9 +1670,7 @@ textarea.dark-input {
     box-shadow: var(--shadow-elevated);
 }
 
-/* ============================================
-   AUTH SCREEN & SWITCH ACCOUNT FORM
-   ============================================ */
+
 
 .demo-notice {
     font-size: 12px;
@@ -1954,9 +1933,6 @@ textarea.dark-input {
     color: var(--text-muted);
 }
 
-/* ============================================
-   RESPONSIVE
-   ============================================ */
 
 @media (max-width: 1160px) {
     .right-sidebar {
