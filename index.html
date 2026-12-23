@@ -230,7 +230,7 @@
                         <div class="profile-bio">
                             <div class="bio-name" id="profileFullName">Godavari Ammai 🌾✨</div>
                             <div id="profileBioText">Konaseema pilla 🌴 | Sankranti Muggulu, Bhogi Mantalu &amp; Godavari Ruchulu 📸✨ | Rajahmundry 🌊</div>
-                            <a href="#" class="bio-link" id="profileWebsite" onclick="return false;">godavarimoments.demo/Godavari_ammai</a>
+                            <a href="#" class="bio-link" id="profileWebsite">godavarimoments.demo/Godavari_ammai</a>
                         </div>
                     </div>
                 </div>
@@ -359,7 +359,7 @@
                     </div>
                     <p class="likes-count" id="viewerLikesCount">0 likes</p>
                     <form class="comment-area" id="viewerCommentForm">
-                        <input type="text" id="viewerCommentInput" placeholder="Add a comment...">
+                        <input type="text" id="viewerCommentInput" placeholder="Add a comment..." maxlength="300">
                         <button type="submit" class="post-comment">Post</button>
                     </form>
                 </div>
@@ -423,19 +423,19 @@
             <form id="editProfileForm">
                 <div class="dark-field">
                     <label for="editFullName">Display name</label>
-                    <input type="text" id="editFullName" class="dark-input" required>
+                    <input type="text" id="editFullName" class="dark-input" maxlength="50" required>
                 </div>
                 <div class="dark-field">
                     <label for="editUsername">Username</label>
-                    <input type="text" id="editUsername" class="dark-input" required>
+                    <input type="text" id="editUsername" class="dark-input" maxlength="24" required>
                 </div>
                 <div class="dark-field">
                     <label for="editBio">Bio</label>
-                    <textarea id="editBio" class="dark-input"></textarea>
+                    <textarea id="editBio" class="dark-input" maxlength="160"></textarea>
                 </div>
                 <div class="dark-field">
                     <label for="editAvatar">Avatar URL</label>
-                    <input type="text" id="editAvatar" class="dark-input" placeholder="images/sankranti-4.jpg or https://...">
+                    <input type="text" id="editAvatar" class="dark-input" maxlength="300" placeholder="images/sankranti-4.jpg or https://...">
                 </div>
                 <button type="submit" class="btn-primary-ig w-full">Save changes</button>
             </form>
@@ -456,11 +456,11 @@
             <form id="createPostForm">
                 <div class="dark-field">
                     <label for="newPostLocation">Location (Godavari / Konaseema)</label>
-                    <input type="text" id="newPostLocation" class="dark-input" value="Amalapuram, Konaseema" required>
+                    <input type="text" id="newPostLocation" class="dark-input" value="Amalapuram, Konaseema" maxlength="80" required>
                 </div>
                 <div class="dark-field">
                     <label for="newPostImage">Image URL (or pick a Sankranti preset below)</label>
-                    <input type="text" id="newPostImage" class="dark-input" value="images/sankranti-1.jpg" required>
+                    <input type="text" id="newPostImage" class="dark-input" value="images/sankranti-1.jpg" maxlength="300" required>
                     <div class="preset-chips" id="presetChips">
                         <button type="button" class="preset-chip" data-img="images/sankranti-1.jpg">🍚 Pongali</button>
                         <button type="button" class="preset-chip" data-img="images/sankranti-2.jpg">🌸 Offerings</button>
@@ -470,7 +470,7 @@
                 </div>
                 <div class="dark-field">
                     <label for="newPostCaption">Caption</label>
-                    <textarea id="newPostCaption" class="dark-input" placeholder="Happy Sankranti from Godavari! 🌾✨" required></textarea>
+                    <textarea id="newPostCaption" class="dark-input" maxlength="500" placeholder="Happy Sankranti from Godavari! 🌾✨" required></textarea>
                 </div>
                 <button type="submit" class="btn-primary-ig w-full">Share Post</button>
             </form>
@@ -519,35 +519,47 @@
     </div>
 
     <div class="auth-wrapper">
-        <div class="auth-card">
+        <div class="auth-card demo-welcome-card">
+            <div class="demo-edu-badge">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Educational Frontend Demo</span>
+            </div>
+
             <div class="auth-brand">
                 <i class="fa-solid fa-camera-retro brand-icon"></i>
                 <h1>Godavari Moments</h1>
             </div>
 
-            <p class="auth-subtitle" id="authScreenSubtitle">Independent educational frontend demo showcasing Sankranti &amp; Godavari culture.</p>
+            <p class="auth-subtitle" id="authScreenSubtitle">An independent student UI gallery celebrating Sankranti &amp; Godavari culture. No accounts, logins, or personal data are used.</p>
+
+            <div class="demo-profile-preview">
+                <img src="images/sankranti-4.jpg" alt="Godavari_ammai" class="demo-preview-avatar">
+                <div class="demo-preview-meta">
+                    <strong>Godavari_ammai</strong>
+                    <small>Featured Sankranti &amp; Konaseema Showcase</small>
+                </div>
+            </div>
+
+            <button type="button" class="auth-submit w-full" id="screenSavedLoginBtn">
+                Explore Feed as Godavari_ammai
+            </button>
+
+            <div class="auth-divider">OR PREVIEW CUSTOM HANDLE</div>
 
             <div class="auth-alert" id="screenAuthAlert" role="alert"></div>
 
             <form class="auth-form" id="screenDemoForm" autocomplete="off" novalidate>
-                <input type="text" id="screenDemoHandle" class="dark-input" placeholder="Enter demo handle (e.g. Godavari_ammai)" maxlength="24" autocomplete="off" required>
-                <button type="submit" class="auth-submit">Enter Demo</button>
+                <input type="text" id="screenDemoHandle" class="dark-input" placeholder="Optional demo handle (e.g. ramani_oduri)" maxlength="24" autocomplete="off" required>
+                <button type="submit" class="demo-login-btn">Open Custom Preview</button>
             </form>
 
-            <div class="auth-divider">OR</div>
-
-            <button type="button" class="demo-login-btn" id="screenSavedLoginBtn">
-                <img src="images/sankranti-4.jpg" alt="Godavari_ammai" class="saved-mini-avatar">
-                <span>Continue as <strong>Godavari_ammai</strong></span>
-            </button>
-
             <p class="auth-hint">
-                Educational UI demonstration only — no accounts, servers, or credentials are used.
+                Runs 100% locally in your browser with sample festival data only.
             </p>
         </div>
 
         <div class="auth-footer">
-            <span>© 2026 GODAVARI MOMENTS · EDUCATIONAL FRONTEND DEMO</span>
+            <span>© 2026 GODAVARI MOMENTS · INDEPENDENT EDUCATIONAL DEMO</span>
         </div>
     </div>
 </main>

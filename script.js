@@ -2,11 +2,11 @@
 
 
 const STORAGE = {
-    THEME: "ig_gm_theme_v1",
-    CURRENT_USER: "ig_gm_user_v7",
-    DEMO_EXIT: "ig_gm_demo_exit_v7",
-    POSTS: "ig_gm_posts_v7",
-    SUGGESTIONS: "ig_gm_suggestions_v7"
+    THEME: "gm_demo_theme_v1",
+    CURRENT_USER: "gm_demo_user_v8",
+    DEMO_EXIT: "gm_demo_exit_v8",
+    POSTS: "gm_demo_posts_v8",
+    SUGGESTIONS: "gm_demo_suggestions_v8"
 };
 
 const FALLBACK_IMG =
@@ -456,7 +456,7 @@ function isAllowedImageUrl(url) {
     if (/^images\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp|gif)$/i.test(trimmed)) {
         return true;
     }
-    if (/^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);/i.test(trimmed)) {
+    if (/^data:image\/(png|jpeg|jpg|webp|gif);/i.test(trimmed)) {
         return true;
     }
     try {
@@ -638,11 +638,11 @@ function syncUserUI() {
 
 function renderStories() {
     const container = document.getElementById("storiesList");
-    container.innerHTML = STORIES_DATA.map((story, idx) => {
+    container.innerHTML = STORIES_DATA.map((story) => {
         const avatar = story.isOwn ? sanitizeUrl(currentUser.avatar, FALLBACK_AVATAR) : sanitizeUrl(story.avatar, FALLBACK_AVATAR);
         const label = story.isOwn ? currentUser.username : story.username;
         return `
-            <div class="story" data-story-index="${idx}">
+            <div class="story">
                 <div class="story-ring ${story.isOwn ? "own-story" : ""}">
                     <img src="${avatar}" alt="${escapeHtml(label)}" data-fallback="avatar">
                 </div>
@@ -739,7 +739,7 @@ function renderFeed() {
                         <p class="comment-line"><strong>${escapeHtml(c.username)}</strong>${escapeHtml(c.text)}</p>
                     `).join("")}
                     <form class="comment-area" data-action="comment-form">
-                        <input type="text" placeholder="Add a comment...">
+                        <input type="text" placeholder="Add a comment..." maxlength="300">
                         <button type="submit" class="post-comment">Post</button>
                     </form>
                 </div>
@@ -1074,6 +1074,7 @@ document.getElementById("mobileProfileBtn").addEventListener("click", showProfil
 document.getElementById("rightUserCard").addEventListener("click", showProfileView);
 document.getElementById("rightUserAvatar").addEventListener("click", showProfileView);
 document.getElementById("menuProfileBtn").addEventListener("click", showProfileView);
+document.getElementById("profileWebsite").addEventListener("click", (e) => e.preventDefault());
 
 
 function toggleSearchPanel() {
